@@ -255,7 +255,6 @@ export function Hero() {
             <p className="l">{bm
               ? "Dari majlis perkahwinan hingga acara korporat dan pelancaran produk, kami menyediakan pasukan profesional untuk memastikan majlis anda berjalan lancar, teratur dan penuh impak dari awal hingga akhir."
               : "From corporate events and product launches to weddings, we organise the run of show, align the team and manage the event from start to finish."}</p>
-            <q>{bm ? "Teratur di belakang. Lancar di hadapan." : "Organised behind the scenes. Seamless on stage."}</q>
             <div className="acts">
               <Link className="btn bk" href="/booking">
                 {bm ? "Tempah Tarikh" : "Book Your Date"} <ArrowUpRight className="i" aria-hidden="true" />
