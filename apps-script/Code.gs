@@ -55,7 +55,7 @@ function doGet(event) {
       throw new Error("Provide month in YYYY-MM format.");
     }
 
-    const cacheKey = `availability:v2:${month}`;
+    const cacheKey = `availability:v3:${month}`;
     let cache = null;
     try {
       cache = CacheService.getScriptCache();
@@ -210,7 +210,7 @@ function hasBookingCapacity_(confirmedBookingCount) {
 function cacheConfirmedBooking_(eventDate, sheet) {
   const month = eventDate.slice(0, 7);
   const cache = CacheService.getScriptCache();
-  const cacheKey = `availability:v2:${month}`;
+  const cacheKey = `availability:v3:${month}`;
   const cachedEntries = cache.get(cacheKey);
   if (!cachedEntries) return;
 

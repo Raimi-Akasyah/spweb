@@ -16,7 +16,7 @@ export type CachedAvailability = StoredAvailability & {
 };
 
 const cacheDurationMs = 60_000;
-const cachePrefix = "senangplanner:availability:v1:";
+const cachePrefix = "senangplanner:availability:v2:";
 const validStatuses = new Set<AvailabilityStatus>(["kosong", "hampir-penuh", "penuh"]);
 const memoryCache = new Map<string, StoredAvailability>();
 const inFlightRequests = new Map<string, Promise<AvailabilityDate[]>>();
