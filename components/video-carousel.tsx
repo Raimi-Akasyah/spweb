@@ -6,16 +6,16 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
 
-export type CarouselVideo = { src: string; labelMs: string; labelEn: string };
+export type CarouselVideo = { src: string; labelMs: string; labelEn: string; fallbackSrc?: string };
 
 const portfolioVideos: CarouselVideo[] = [
-  { src: "/videos/portfolio-01.mp4", labelMs: "Video Portfolio 1", labelEn: "Portfolio Video 1" },
-  { src: "/videos/portfolio-02.mp4", labelMs: "Video Portfolio 2", labelEn: "Portfolio Video 2" },
-  { src: "/videos/portfolio-03.mp4", labelMs: "Video Portfolio 3", labelEn: "Portfolio Video 3" },
-  { src: "/videos/portfolio-04.mp4", labelMs: "Video Portfolio 4", labelEn: "Portfolio Video 4" },
+  { src: "/videos/portfolio-01.mp4", fallbackSrc: "/images/event-syafiq-izzaty.jpg", labelMs: "Video Portfolio 1", labelEn: "Portfolio Video 1" },
+  { src: "/videos/portfolio-02.mp4", fallbackSrc: "/images/event-ismal-farhan.jpg", labelMs: "Video Portfolio 2", labelEn: "Portfolio Video 2" },
+  { src: "/videos/portfolio-03.mp4", fallbackSrc: "/images/event-arisa-hakim.jpg", labelMs: "Video Portfolio 3", labelEn: "Portfolio Video 3" },
+  { src: "/videos/portfolio-04.mp4", fallbackSrc: "/images/event-syafiq-izzaty-02.jpg", labelMs: "Video Portfolio 4", labelEn: "Portfolio Video 4" },
 ];
 
-function SidePreview({ src }: { src: string }) {
+function SidePreview({ src, fallbackSrc }: { src: string; fallbackSrc: string }) {
   const [poster, setPoster] = useState("");
 
   useEffect(() => {
@@ -40,9 +40,9 @@ function SidePreview({ src }: { src: string }) {
 
     video.muted = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = "auto";
     video.src = publicAssetPath(src);
-    video.addEventListener("loadedmetadata", setPreviewFrame);
+    video.addEventListener("loadeddata", setPreviewFrame);
     video.addEventListener("seeked", captureFrame);
     video.load();
 
@@ -53,7 +53,11 @@ function SidePreview({ src }: { src: string }) {
     };
   }, [src]);
 
-  return poster ? <Image src={poster} alt="" fill unoptimized sizes="(max-width: 800px) 32vw, 42vw" aria-hidden="true" /> : null;
+  if (poster) {
+    return <Image src={poster} alt="" fill unoptimized sizes="(max-width: 800px) 32vw, 42vw" aria-hidden="true" />;
+  }
+
+  return <Image src={publicAssetPath(fallbackSrc)} alt="" fill sizes="(max-width: 800px) 32vw, 42vw" aria-hidden="true" />;
 }
 
 export function VideoCarousel({
@@ -92,7 +96,7 @@ export function VideoCarousel({
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
       {showSides && (
         <button className="video-carousel__side video-carousel__side--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
-          <SidePreview src={videos[previousIndex].src} />
+          <SidePreview src={videos[previousIndex].src} fallbackSrc={videos[previousIndex].fallbackSrc ?? "/images/photo-placeholder.svg"} />
         </button>
       )}
       <div className="video-carousel__active">
@@ -110,7 +114,7 @@ export function VideoCarousel({
       </div>
       {showSides && (
         <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>
-          <SidePreview src={videos[nextIndex].src} />
+          <SidePreview src={videos[nextIndex].src} fallbackSrc={videos[nextIndex].fallbackSrc ?? "/images/photo-placeholder.svg"} />
         </button>
       )}
       <button className="video-carousel__arrow video-carousel__arrow--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>

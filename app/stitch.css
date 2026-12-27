@@ -326,11 +326,11 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
 
 .video-carousel { position: relative; width: min(100%, 980px); height: clamp(520px, 48vw, 620px); margin: 56px auto 0; overflow: hidden; background: transparent; }
 .video-carousel--portfolio { padding: 0; border-radius: 0; background: transparent; }
-.video-carousel__active { position: absolute; z-index: 3; top: 46%; left: 50%; width: 340px; height: 520px; transform: translate(-50%, -50%); overflow: hidden; border: 0; border-radius: 24px; background: #000; box-shadow: 0 18px 45px rgba(11,11,11,.22); }
+.video-carousel__active { position: absolute; z-index: 3; top: 44%; left: 50%; width: 330px; height: 520px; transform: translate(-50%, -50%); overflow: hidden; border: 0; border-radius: 24px; background: #000; box-shadow: 0 18px 45px rgba(11,11,11,.22); }
 .video-carousel__active video { width: 100%; height: 100%; display: block; object-fit: cover; }
-.video-carousel__side { position: absolute; z-index: 1; top: 46%; width: 42%; height: 76%; padding: 0; overflow: hidden; border: 0; background: #111a45; cursor: pointer; opacity: .82; box-shadow: 0 16px 35px rgba(11,11,11,.18); transform: translateY(-50%); }
-.video-carousel__side--left { left: 0; border-radius: 24px; transform: translate(-5%, -50%) rotate(0deg); }
-.video-carousel__side--right { right: 0; border-radius: 24px; transform: translate(5%, -50%) rotate(0deg); }
+.video-carousel__side { position: absolute; z-index: 1; top: 44%; width: 42%; height: 68%; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: var(--cream); cursor: pointer; opacity: .72; box-shadow: 0 16px 35px rgba(11,11,11,.12); transform: translateY(-50%); }
+.video-carousel__side--left { left: 0; transform: translate(-2%, -50%); }
+.video-carousel__side--right { right: 0; transform: translate(2%, -50%); }
 .video-carousel__side video { width: 100%; height: 100%; display: block; object-fit: cover; filter: brightness(.42) saturate(.75); pointer-events: none; }
 .video-carousel__side img { width: 100%; height: 100%; display: block; object-fit: cover; filter: brightness(.42) saturate(.75); pointer-events: none; }
 .video-carousel__arrow { position: absolute; z-index: 5; bottom: 18px; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border: 2px solid rgba(255,255,255,.5); border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; box-shadow: none; cursor: pointer; }
