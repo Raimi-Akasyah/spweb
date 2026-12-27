@@ -1,5 +1,5 @@
 export const site = {
-  name: "SenangPlanners",
+  name: "Senang Planners",
   region: "Seluruh Malaysia",
   descriptor: "Event Coordinator | Event Planner | Emcee | PA System",
   descriptorMs: "Pengurusan Acara | Perancang Acara | Pengacara | PA Sistem",

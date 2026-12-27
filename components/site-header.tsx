@@ -29,7 +29,7 @@ export function SiteHeader() {
 
   return (
     <nav className="nav" aria-label={language === "bm" ? "Navigasi utama" : "Main navigation"}>
-      <Link className="logo" href="/#top" aria-label="SenangPlanners — halaman utama">
+      <Link className="logo" href="/#top" aria-label="Senang Planners — halaman utama">
         <Image src={publicAssetPath("/images/senangplanner-logo.png")} alt="Senang Planners — Kami Datang, Anda Senang." width={372} height={219} unoptimized />
       </Link>
       <div className="nav-links">

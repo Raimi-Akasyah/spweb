@@ -3,8 +3,8 @@ import { BookingWizard } from "@/components/booking-wizard";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Tempah Event Pass · SenangPlanners",
-  description: "Pilih tarikh dan lengkapkan tempahan majlis SenangPlanners dalam lima langkah.",
+  title: "Tempah Event Pass · Senang Planners",
+  description: "Pilih tarikh dan lengkapkan tempahan majlis Senang Planners dalam lima langkah.",
 };
 
 export default function BookingPage() {

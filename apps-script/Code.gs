@@ -391,7 +391,7 @@ function getPaymentProofFolder_() {
   const folderId = properties.getProperty("PAYMENT_PROOFS_FOLDER_ID");
   if (folderId) return DriveApp.getFolderById(folderId);
 
-  const folder = DriveApp.createFolder("SenangPlanners Payment Proofs");
+  const folder = DriveApp.createFolder("Senang Planners Payment Proofs");
   properties.setProperty("PAYMENT_PROOFS_FOLDER_ID", folder.getId());
   return folder;
 }

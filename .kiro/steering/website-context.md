@@ -2,16 +2,16 @@
 inclusion: always
 ---
 
-# SenangPlanners website context
+# Senang Planners website context
 
 ## What this site is
 
-SenangPlanners is a Malaysian wedding and event-planning business website. It presents event-planning services, real event work, customer feedback, availability, packages, and booking/contact paths. The site is bilingual: Bahasa Malaysia (default) and English.
+Senang Planners is a Malaysian wedding and event-planning business website. It presents event-planning services, real event work, customer feedback, availability, packages, and booking/contact paths. The site is bilingual: Bahasa Malaysia (default) and English.
 
 ## Stack and project structure
 
 - Next.js 15 App Router, React 19, TypeScript.
-- Static export is used for GitHub Pages. Production is served under `/spweb/`; local development runs at `/`.
+- Static export is used for GitHub Pages at `https://senangplanners.my/`; local development runs at `/`.
 - Run locally with `npm run dev`. Validate with `npm run lint` and `npm run build`.
 - `app/page.tsx` composes the homepage. Route pages live under `app/`.
 - Reusable UI is in `components/`; content is mostly in `data/*.ts`.

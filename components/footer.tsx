@@ -30,14 +30,14 @@ export function Footer() {
             <b><a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer">@senangplanners.my</a></b>
           </div>
           <div>{bm ? "Pautan lanjut" : "More links"}
-            <b><a href={site.linktreeUrl} target="_blank" rel="noopener noreferrer">Senangplanners.my · Linktree</a></b>
+            <b><a href={site.linktreeUrl} target="_blank" rel="noopener noreferrer">Senang Planners · Linktree</a></b>
           </div>
         </div>
         <div className="wm" aria-hidden="true">
           <Image src={publicAssetPath("/images/senangplanner-logo.png")} alt="" width={372} height={219} unoptimized />
         </div>
         <div className="cp">
-          {bm ? site.descriptorMs : site.descriptorEn} · {site.region} · © {new Date().getFullYear()} SenangPlanners. {bm ? "Hak cipta terpelihara." : "All rights reserved."}{" "}
+          {bm ? site.descriptorMs : site.descriptorEn} · {site.region} · © {new Date().getFullYear()} Senang Planners. {bm ? "Hak cipta terpelihara." : "All rights reserved."}{" "}
           <Link href="/#top" style={{ textDecoration: "underline" }}>{bm ? "Kembali ke atas" : "Back to top"}</Link>
         </div>
       </div>

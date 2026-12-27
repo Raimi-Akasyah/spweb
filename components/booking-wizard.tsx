@@ -991,7 +991,7 @@ export function BookingWizard() {
                     <WhatsAppButton
                       className="booking-wizard__whatsapp-link"
                       variant="text"
-                      message="Hi SenangPlanners, saya ingin mendapatkan full quotation untuk majlis saya."
+                      message="Hi Senang Planners, saya ingin mendapatkan full quotation untuk majlis saya."
                     >
                       WhatsApp
                     </WhatsAppButton>.
@@ -1019,7 +1019,7 @@ export function BookingWizard() {
                     </span>
                   </label>
                   <p className="booking-wizard__sub">
-                    Sila buat bayaran mengikut maklumat akaun yang diberikan oleh pasukan SenangPlanners.
+                    Sila buat bayaran mengikut maklumat akaun yang diberikan oleh pasukan Senang Planners.
                   </p>
                   <details className="booking-wizard__terms">
                     <summary>Terma &amp; Syarat Perkhidmatan</summary>
@@ -1075,7 +1075,7 @@ export function BookingWizard() {
               <div className="booking-ticket" aria-live="polite">
                 <div className="booking-ticket__top">
                   <div className="booking-ticket__label">
-                    <span>SenangPlanners · Event Pass</span>
+                    <span>Senang Planners · Event Pass</span>
                     <span>{submitting ? "Sending" : "Preview"}</span>
                   </div>
                   <h2>

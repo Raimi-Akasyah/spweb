@@ -33,18 +33,22 @@ const outfit = Outfit({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://senangplanners.my";
+
 export const metadata: Metadata = {
-  title: "SenangPlanners — Wedding & Event Management",
+  title: "Senang Planners — Wedding & Event Management",
   description:
-    "Majlis impian, stress tak payah. Pilih tarikh dan book wedding anda dengan SenangPlanners.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://senangplanners.my",
-  ),
+    "Majlis impian, stress tak payah. Pilih tarikh dan book wedding anda dengan Senang Planners.",
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "SenangPlanners — Majlis impian. Stress? Tak payah.",
+    url: "/",
+    title: "Senang Planners — Majlis impian. Stress? Tak payah.",
     description:
     "You bring the butterflies. Kami uruskan the timeline, vendors dan last-minute plot twist.",
-    siteName: "SenangPlanners",
+    siteName: "Senang Planners",
     type: "website",
     images: [{
       url: "/images/senangplanners-social-preview.jpg",
@@ -55,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SenangPlanners — Majlis impian. Stress? Tak payah.",
+    title: "Senang Planners — Majlis impian. Stress? Tak payah.",
     description:
       "You bring the butterflies. Kami uruskan the timeline, vendors dan last-minute plot twist.",
     images: ["/images/senangplanners-social-preview.jpg"],
