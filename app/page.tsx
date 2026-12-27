@@ -5,7 +5,6 @@ import { GalleryPreview } from "@/components/gallery-preview";
 import { SiteHeader } from "@/components/site-header";
 import { WaysSection } from "@/components/ways-section";
 import { WeddingPackagePreview } from "@/components/wedding-package-preview";
-import { VisionSection } from "@/components/vision-section";
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
         <WaysSection />
         <WeddingPackagePreview />
         <GalleryPreview />
-        <VisionSection />
         <ClosingSection />
       </main>
       <Footer />
