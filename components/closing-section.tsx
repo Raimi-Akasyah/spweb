@@ -32,7 +32,7 @@ export function ClosingSection() {
               {bm ? "Bincang di WhatsApp" : "Discuss on WhatsApp"} <ArrowUpRight className="i" aria-hidden="true" />
             </WhatsAppButton>
           </div>
-          <VideoCarousel videos={feedbackVideos} className="video-carousel--feedback" />
+          <VideoCarousel videos={feedbackVideos} className="video-carousel--feedback" showSides={false} />
         </div>
       </div>
     </section>

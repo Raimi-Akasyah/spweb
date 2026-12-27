@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
@@ -17,9 +17,11 @@ const portfolioVideos: CarouselVideo[] = [
 export function VideoCarousel({
   videos = portfolioVideos,
   className = "",
+  showSides = true,
 }: {
   videos?: CarouselVideo[];
   className?: string;
+  showSides?: boolean;
 }) {
   const { language } = useLanguage();
   const bm = language === "bm";
@@ -44,11 +46,20 @@ export function VideoCarousel({
     setActiveIndex(nextIndex);
   }
 
+  function setStaticPreview(event: SyntheticEvent<HTMLVideoElement>) {
+    const video = event.currentTarget;
+    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+    const previewTime = Math.min(3, video.duration * 0.15);
+    video.currentTime = previewTime;
+  }
+
   return (
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
-      <button className="video-carousel__side video-carousel__side--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
-        <video src={publicAssetPath(videos[previousIndex].src)} muted preload="metadata" playsInline aria-hidden="true" />
-      </button>
+      {showSides && (
+        <button className="video-carousel__side video-carousel__side--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
+          <video src={publicAssetPath(videos[previousIndex].src)} muted preload="auto" playsInline onLoadedMetadata={setStaticPreview} aria-hidden="true" />
+        </button>
+      )}
       <div className="video-carousel__active">
         <video
           ref={activeVideoRef}
@@ -62,9 +73,11 @@ export function VideoCarousel({
           aria-label={bm ? videos[activeIndex].labelMs : videos[activeIndex].labelEn}
         />
       </div>
-      <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>
-        <video src={publicAssetPath(videos[nextIndex].src)} muted preload="metadata" playsInline aria-hidden="true" />
-      </button>
+      {showSides && (
+        <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>
+          <video src={publicAssetPath(videos[nextIndex].src)} muted preload="auto" playsInline onLoadedMetadata={setStaticPreview} aria-hidden="true" />
+        </button>
+      )}
       <button className="video-carousel__arrow video-carousel__arrow--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
         <ArrowLeft aria-hidden="true" />
       </button>
