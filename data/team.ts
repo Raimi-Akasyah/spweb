@@ -32,8 +32,8 @@ export const team = [
   {
     role: "Audioman / Soundman",
     roleEn: "Audioman / Soundman",
-    description: "Menguruskan sistem bunyi, mikrofon dan pengendalian audio untuk memastikan setiap siaran jelas.",
-    descriptionEn: "Manages the sound system, microphones and audio operations to ensure clear and reliable sound throughout the event.",
+    description: "Bertanggungjawab mengendalikan sistem audio, mengawal kualiti bunyi, mikrofon dan memainkan muzik mengikut atur cara bagi memastikan kelancaran majlis.",
+    descriptionEn: "Responsible for operating the audio system, maintaining sound quality and microphones, and playing music according to the event programme to ensure a smooth occasion.",
   },
 ];
 
