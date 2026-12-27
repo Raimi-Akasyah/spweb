@@ -21,8 +21,8 @@ export function WaysSection() {
         { className: "h3", label: "03 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
       ];
   const serviceLabels = bm
-    ? ["Koordinasi", "Pengacara", "Kru", "Audio", "Komunikasi"]
-    : ["Coordination", "Emcee", "Crew", "Audio", "Communication"];
+    ? ["Koordinasi", "Pengacara", "Audio", "Komunikasi"]
+    : ["Coordination", "Emcee", "Audio", "Communication"];
 
   return (
     <>
@@ -30,9 +30,7 @@ export function WaysSection() {
         <div className="w">
           <h2 className="rv">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami." : "Services."}</span></h2>
           <div className="stk">
-            {services.map((service) => {
-              if (service.number === "03") return null;
-              const index = services.findIndex((item) => item.number === service.number);
+            {services.map((service, index) => {
               return (
               <article
                 className={`sc service-card--${index}`}

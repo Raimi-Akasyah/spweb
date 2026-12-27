@@ -19,15 +19,6 @@ export const services = [
   },
   {
     number: "03",
-    title: "Floor Manager & Kru Acara",
-    titleEn: "Floor Manager & Event Crew",
-    description: "Pasukan di lokasi menyelaras pergerakan tetamu, memberi isyarat kepada pengacara dan memastikan pentas bersedia.",
-    descriptionEn: "Our on-site team coordinates guest movement, cues the emcee and prepares the stage for each next segment.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang Floor Manager & Kru Acara.",
-    messageEn: "Hi Senang Planners, I would like to ask about floor management and event crew.",
-  },
-  {
-    number: "04",
     title: "PA Sistem & Audioman",
     titleEn: "PA System & Audio Technician",
     description: "Sistem bunyi bersama audioman, atau khidmat audioman untuk lokasi yang sudah menyediakan PA sistem.",
@@ -36,7 +27,7 @@ export const services = [
     messageEn: "Hi Senang Planners, I would like to ask about the PA system and audio technician service.",
   },
   {
-    number: "05",
+    number: "04",
     title: "Senang Sewa Intercom",
     titleEn: "Senang Intercom Rental",
     description: "Sewaan intercom untuk komunikasi pantas antara pasukan pentas, teknikal dan kru di lokasi.",
