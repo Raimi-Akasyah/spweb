@@ -12,18 +12,18 @@ export function SiteHeader() {
   const navigationLinks = language === "bm"
     ? [
         { label: "Utama", href: "/#top" },
-        { label: "Semak Tarikh", href: "/#tarikh" },
         { label: "Servis Kami", href: "/services" },
         { label: "Portfolio Kami", href: "/gallery" },
         { label: "Tentang Kami", href: "/vibe-check" },
+        { label: "Semak Tarikh", href: "/#tarikh" },
         { label: "Hubungi Kami", href: "/contact" },
       ]
     : [
         { label: "Home", href: "/#top" },
-        { label: "Check Availability", href: "/#tarikh" },
         { label: "Our Services", href: "/services" },
         { label: "Our Portfolio", href: "/gallery" },
         { label: "About Us", href: "/vibe-check" },
+        { label: "Check Availability", href: "/#tarikh" },
         { label: "Contact Us", href: "/contact" },
       ];
 

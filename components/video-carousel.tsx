@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play, Volume2, VolumeX } from "lucide-react";
 import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
 
@@ -73,6 +73,7 @@ export function VideoCarousel({
   const bm = language === "bm";
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
+  const [needsPlay, setNeedsPlay] = useState(false);
   const activeVideoRef = useRef<HTMLVideoElement>(null);
 
   const previousIndex = (activeIndex - 1 + videos.length) % videos.length;
@@ -81,8 +82,11 @@ export function VideoCarousel({
   useEffect(() => {
     const video = activeVideoRef.current;
     if (!video) return;
+    setNeedsPlay(false);
     video.currentTime = 0;
-    void video.play().catch(() => {});
+    void video.play().catch(() => {
+      if (activeVideoRef.current === video) setNeedsPlay(true);
+    });
   }, [activeIndex]);
 
   function showPrevious() {
@@ -101,6 +105,14 @@ export function VideoCarousel({
     setIsMuted(nextMuted);
   }
 
+  function playVideo() {
+    const video = activeVideoRef.current;
+    if (!video) return;
+    void video.play().catch(() => {
+      if (activeVideoRef.current === video) setNeedsPlay(true);
+    });
+  }
+
   return (
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
       {showSides && (
@@ -116,10 +128,22 @@ export function VideoCarousel({
           muted={isMuted}
           autoPlay
           playsInline
-          preload="auto"
+          preload="metadata"
+          poster={publicAssetPath(videos[activeIndex].fallbackSrc ?? "/images/photo-placeholder.svg")}
           onEnded={showNext}
+          onPlay={() => setNeedsPlay(false)}
+          onError={(event) => {
+            if (activeVideoRef.current === event.currentTarget) setNeedsPlay(true);
+          }}
+          controls={needsPlay}
           aria-label={bm ? videos[activeIndex].labelMs : videos[activeIndex].labelEn}
         />
+        {needsPlay && (
+          <button className="video-carousel__play" type="button" onClick={playVideo}>
+            <Play aria-hidden="true" />
+            {bm ? "Tekan untuk mainkan video" : "Tap to play video"}
+          </button>
+        )}
         <button
           className="video-carousel__sound"
           type="button"

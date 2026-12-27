@@ -335,6 +335,8 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
 .video-carousel__active video { width: 100%; height: 100%; display: block; object-fit: cover; }
 .video-carousel__sound { position: absolute; z-index: 4; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 2px solid #fff; border-radius: 50%; background: rgba(11,11,11,.82); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: pointer; }
 .video-carousel__sound:hover { background: var(--gold); color: var(--ink); }
+.video-carousel__play { position: absolute; z-index: 5; inset: 50% auto auto 50%; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(80%, 240px); min-height: 48px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.8); border-radius: 99px; background: rgba(11,11,11,.82); color: #fff; font: inherit; font-size: .88rem; font-weight: 700; transform: translate(-50%, -50%); cursor: pointer; }
+.video-carousel__play svg { width: 19px; height: 19px; flex: none; }
 .video-carousel__side { position: absolute; z-index: 1; top: 42%; width: 42%; height: 68%; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: var(--cream); cursor: pointer; opacity: .92; box-shadow: 0 16px 35px rgba(11,11,11,.12); transform: translateY(-50%); }
 .video-carousel__side--left { left: 0; transform: translate(-2%, -50%); }
 .video-carousel__side--right { right: 0; transform: translate(2%, -50%); }
@@ -372,15 +374,16 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
   .stitch-subpage main > section:first-child { padding-top: 156px; }
 }
 @media (max-width: 700px) {
-  .nav { padding: 6px 12px; gap: 7px 10px; }
-  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; gap: 8px 12px; }
+  .nav { grid-template-columns: minmax(0, 1fr) auto auto; padding: 6px 12px; gap: 7px 8px; }
+  .nav .logo { grid-column: 1; grid-row: 1; justify-self: start; }
+  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: center; flex-wrap: wrap; gap: 7px 12px; }
   .nav-links a { font-size: .9rem; }
-  .nav-book { min-height: 38px; padding-inline: 11px; font-size: .66rem; }
-  .language-switch { grid-column: 2; grid-row: 3; min-height: 34px; }
-  .language-switch button { min-width: 34px; }
-  .stitch-home .hero { padding-top: 216px; }
-  .stitch-subpage main > .ph { padding-top: 216px; }
-  .stitch-subpage main > section:first-child { padding-top: 216px; }
+  .nav-book { grid-column: 2; grid-row: 1; min-height: 38px; padding-inline: 11px; font-size: .66rem; }
+  .language-switch { grid-column: 3; grid-row: 1; min-height: 34px; }
+  .language-switch button { min-width: 32px; }
+  .stitch-home .hero { padding-top: 184px; }
+  .stitch-subpage main > .ph { padding-top: 184px; }
+  .stitch-subpage main > section:first-child { padding-top: 184px; }
 }
 @media (min-width: 960px) { .hg { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 88px); } .tr { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 800px) { section { padding: 156px 0; } }
@@ -413,6 +416,8 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
   .video-carousel--feedback { height: 340px; margin-top: 24px; }
   .video-carousel { height: 340px; margin-top: 36px; }
   .video-carousel__active { top: 40%; width: auto; height: 78%; aspect-ratio: 9/16; border-radius: 18px; }
+  .video-carousel__active video { object-fit: contain; }
+  .video-carousel__active video::-webkit-media-controls { z-index: 4; }
   .video-carousel--feedback .video-carousel__active { top: 40%; height: 75%; }
   .video-carousel__side { top: 40%; }
   .video-carousel__side { width: 32%; height: 58%; }
@@ -437,9 +442,14 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
 @media (max-width: 560px) {
   .w { padding-inline: 14px; }
   .logo { font-size: 1rem; }
-  .logo img { width: 116px; height: 70px; }
+  .logo img { width: 108px; height: 64px; }
   .package-page h1 { font-size: clamp(2.5rem, 11vw, 3rem); }
-  .nav-book { display: none; }
+  .nav-book { display: inline-flex; }
+  .nav-links { justify-content: center; gap: 7px 10px; }
+  .nav-links a { font-size: .84rem; }
+  .stitch-home .hero { padding-top: 168px; }
+  .stitch-subpage main > .ph { padding-top: 168px; }
+  .stitch-subpage main > section:first-child { padding-top: 168px; }
   .hero { padding: 116px 0 56px; }
   .package-card__stats { grid-template-columns: 1fr; }
   .package-card__stat { padding: 14px 0; }
@@ -461,4 +471,11 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
   .wedding-preview__included ul { grid-template-columns: 1fr; }
   .reel { grid-template-columns: 1fr; }
   .wm { font-size: 18vw; }
+}
+@media (max-width: 350px) {
+  .nav { gap: 7px 6px; padding-inline: 8px; }
+  .logo img { width: 92px; height: 55px; }
+  .nav-book { min-height: 34px; gap: 4px; padding-inline: 7px; font-size: .58rem; }
+  .language-switch { min-height: 32px; }
+  .language-switch button { min-width: 28px; }
 }
