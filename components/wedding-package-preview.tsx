@@ -20,8 +20,8 @@ export function WeddingPackagePreview() {
               <p className="ey">{bm ? "Pakej Khas Perkahwinan" : "Dedicated Wedding Package"}</p>
               <h2>Senang <span className="ser">Wedding Package</span></h2>
               <p>{bm
-                ? "Untuk majlis nikah dan sanding pada hari yang sama, sehingga 8 jam."
-                : "For your akad nikah and wedding reception on the same day, for up to 8 hours."}</p>
+                ? "Untuk majlis nikah dan sanding pada hari yang sama."
+                : "For your akad nikah and wedding reception on the same day."}</p>
             </div>
             <div className="wedding-preview__included">
               <h3>{bm ? "Termasuk dalam pakej" : "Included in the package"}</h3>

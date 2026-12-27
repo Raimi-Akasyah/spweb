@@ -11,12 +11,12 @@ export function WaysSection() {
   const bm = language === "bm";
   const pageCards = bm
     ? [
-        { className: "h1", label: "01 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama, dengan koordinasi sehingga 8 jam.", link: "/packages", action: "Lihat Pakej" },
+        { className: "h1", label: "01 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama.", link: "/packages", action: "Lihat Pakej" },
         { className: "h2", label: "02 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Kami" },
         { className: "h3", label: "03 · Pengalaman Sebenar", title: "Portfolio Acara", description: "Lihat nama acara, jenis acara dan skop tugas yang dijalankan pasukan kami.", link: "/gallery", action: "Lihat Portfolio" },
       ]
     : [
-        { className: "h1", label: "01 · Dedicated Package", title: "Senang Wedding Package", description: "A dedicated package for akad nikah and reception on the same day, with coordination for up to 8 hours.", link: "/packages", action: "View Package" },
+        { className: "h1", label: "01 · Dedicated Package", title: "Senang Wedding Package", description: "A dedicated package for akad nikah and reception on the same day.", link: "/packages", action: "View Package" },
         { className: "h2", label: "02 · About Us", title: "Vision, Mission & Crew", description: "Meet our direction and the crew roles that keep every event running smoothly.", link: "/vibe-check", action: "Meet the Team" },
         { className: "h3", label: "03 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
       ];
