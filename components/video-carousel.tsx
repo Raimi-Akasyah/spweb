@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
@@ -13,6 +14,47 @@ const portfolioVideos: CarouselVideo[] = [
   { src: "/videos/portfolio-03.mp4", labelMs: "Video Portfolio 3", labelEn: "Portfolio Video 3" },
   { src: "/videos/portfolio-04.mp4", labelMs: "Video Portfolio 4", labelEn: "Portfolio Video 4" },
 ];
+
+function SidePreview({ src }: { src: string }) {
+  const [poster, setPoster] = useState("");
+
+  useEffect(() => {
+    const video = document.createElement("video");
+    const canvas = document.createElement("canvas");
+    let cancelled = false;
+
+    function setPreviewFrame() {
+      if (cancelled || !Number.isFinite(video.duration) || video.duration <= 0) return;
+      video.currentTime = Math.min(3, video.duration * 0.15);
+    }
+
+    function captureFrame() {
+      if (cancelled) return;
+      canvas.width = Math.max(320, Math.min(video.videoWidth, 720));
+      canvas.height = Math.round(canvas.width * (video.videoHeight / video.videoWidth));
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      setPoster(canvas.toDataURL("image/jpeg", 0.82));
+    }
+
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.src = publicAssetPath(src);
+    video.addEventListener("loadedmetadata", setPreviewFrame);
+    video.addEventListener("seeked", captureFrame);
+    video.load();
+
+    return () => {
+      cancelled = true;
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, [src]);
+
+  return poster ? <Image src={poster} alt="" fill unoptimized sizes="(max-width: 800px) 32vw, 42vw" aria-hidden="true" /> : null;
+}
 
 export function VideoCarousel({
   videos = portfolioVideos,
@@ -46,18 +88,11 @@ export function VideoCarousel({
     setActiveIndex(nextIndex);
   }
 
-  function setStaticPreview(event: SyntheticEvent<HTMLVideoElement>) {
-    const video = event.currentTarget;
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-    const previewTime = Math.min(3, video.duration * 0.15);
-    video.currentTime = previewTime;
-  }
-
   return (
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
       {showSides && (
         <button className="video-carousel__side video-carousel__side--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
-          <video src={publicAssetPath(videos[previousIndex].src)} muted preload="auto" playsInline onLoadedMetadata={setStaticPreview} aria-hidden="true" />
+          <SidePreview src={videos[previousIndex].src} />
         </button>
       )}
       <div className="video-carousel__active">
@@ -75,7 +110,7 @@ export function VideoCarousel({
       </div>
       {showSides && (
         <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>
-          <video src={publicAssetPath(videos[nextIndex].src)} muted preload="auto" playsInline onLoadedMetadata={setStaticPreview} aria-hidden="true" />
+          <SidePreview src={videos[nextIndex].src} />
         </button>
       )}
       <button className="video-carousel__arrow video-carousel__arrow--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
