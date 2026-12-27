@@ -12,8 +12,8 @@ export function TeamSection() {
       <div className="w">
         <h2>{bm ? "Pasukan " : "Our "}<span className="ser mk">{bm ? "Acara Kami" : "Event Team"}</span></h2>
         <p className="team-intro">{bm
-          ? "Event Planner, Event Coordinator, Floor Manager, pengacara dan kru menyelaras acara anda dari persediaan hingga acara tamat."
-          : "Our event planners, coordinators, floor managers, emcees and crew coordinate your event from preparation through to completion."}</p>
+          ? "Event Planner, Event Coordinator, pengacara, Floor Manager, kru dan audioman menyelaras acara anda dari persediaan hingga acara tamat."
+          : "Our event planners, coordinators, emcees, floor managers, crew and audio technicians coordinate your event from preparation through to completion."}</p>
         <div className="tm">
           {team.map((member, index) => (
             <article className="mb" key={member.role}>

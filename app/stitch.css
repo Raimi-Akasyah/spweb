@@ -301,7 +301,7 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
 .vm p { max-width: 34ch; margin: 0; }
 .vision-objectives { grid-template-columns: 1fr; margin-top: 40px; }
 .vision-objectives h2 { max-width: none; }
-.tm { display: grid; grid-template-columns: repeat(5,1fr); gap: 18px; margin-top: 44px; }
+.tm { display: grid; grid-template-columns: repeat(6,1fr); gap: 18px; margin-top: 44px; }
 .team-intro { max-width: 56ch; margin: 22px 0 0; color: var(--mute); font-size: 1.1rem; }
 .mb { display: flex; flex-direction: column; min-height: 250px; padding: 22px; border: 2px solid var(--ink); border-radius: 24px; background: #fff; box-shadow: 6px 6px 0 var(--ink); }
 .team-role-number { width: 42px; height: 42px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--gold); font-weight: 900; }

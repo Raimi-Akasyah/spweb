@@ -29,6 +29,12 @@ export const team = [
     description: "Membantu Floor Manager dalam operasi teknikal dan kelancaran majlis.",
     descriptionEn: "Supports the Floor Manager with event operations and technical coordination.",
   },
+  {
+    role: "Audioman / Soundman",
+    roleEn: "Audioman / Soundman",
+    description: "Menguruskan sistem bunyi, mikrofon dan pengendalian audio untuk memastikan setiap siaran jelas.",
+    descriptionEn: "Manages the sound system, microphones and audio operations to ensure clear and reliable sound throughout the event.",
+  },
 ];
 
 export const teamProfiles = [
