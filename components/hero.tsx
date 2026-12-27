@@ -251,7 +251,7 @@ export function Hero() {
         <div className="hg">
           <div className="hero-copy">
             <div className="pill">{bm ? "Pengurusan Acara & Majlis" : "Event & Celebration Management"}</div>
-            <h1 className="hx">{bm ? "Kami datang," : "We come,"}<br /><span>{bm ? "anda senang." : "you relax."}</span></h1>
+            <h1 className="hx">{bm ? "Kami datang," : "Leave everything to us."}<br /><span>{bm ? "anda senang." : "You enjoy the moment."}</span></h1>
             <p className="l">{bm
               ? "Dari majlis perkahwinan hingga acara korporat dan pelancaran produk, kami menyediakan pasukan profesional untuk memastikan majlis anda berjalan lancar, teratur dan penuh impak dari awal hingga akhir."
               : "From weddings to corporate events and product launches, we provide a professional team to ensure your occasion runs smoothly, remains well-organised and leaves a lasting impact, from start to finish."}</p>
