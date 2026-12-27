@@ -268,7 +268,7 @@ export function Hero() {
                 {bm ? "Terokai Servis Kami" : "Explore Our Services"} <ArrowRight className="i" aria-hidden="true" />
               </Link>
             </div>
-            <div className="fine">{bm ? "Kuala Lumpur · Selangor · Negeri Sembilan" : "Kuala Lumpur · Selangor · Negeri Sembilan"}</div>
+            <div className="fine">{bm ? "Kuala Lumpur · Selangor · Negeri Sembilan · Seluruh Malaysia" : "Kuala Lumpur · Selangor · Negeri Sembilan · Nationwide"}</div>
           </div>
           <div className="hero-collage" aria-label={bm ? "Kolaj majlis yang dikendalikan Senang Planners" : "Collage of events handled by Senang Planners"}>
             <div className="fr c1">
