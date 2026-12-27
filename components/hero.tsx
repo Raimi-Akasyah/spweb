@@ -286,7 +286,6 @@ export function Hero() {
                 <Image src={publicAssetPath("/images/event-syafiq-izzaty.jpg")} alt="Pasukan Senang Planners bersama pengantin Syafiq dan Izzaty" fill sizes="(max-width: 700px) 60vw, 310px" />
               </div>
             </div>
-            <div className="tkm"><small>Event Pass</small>{bm ? "Tarikh anda." : "Your date."}</div>
           </div>
         </div>
       </div>

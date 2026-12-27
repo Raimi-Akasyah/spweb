@@ -88,10 +88,7 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
 .hero-collage .fr { position: absolute; }
 .c1 { top: 0; left: 6%; width: 52%; aspect-ratio: 3/4; transform: rotate(-5deg); }
 .c2 { top: 12%; right: 0; width: 46%; aspect-ratio: 1/1.1; transform: rotate(5deg); }
-.c3 { bottom: 0; left: 0; width: 62%; aspect-ratio: 3/2; transform: rotate(-2deg); }
-.tkm { position: absolute; z-index: 3; right: 2%; bottom: 6%; padding: 16px 20px; border-radius: 20px;
-  background: #a17b36; color: #fff; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-5deg); font-size: 1rem; font-weight: 800; line-height: 1.1; }
-.tkm small { display: block; margin-bottom: 6px; color: #f7e6bd; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.c3 { bottom: 0; left: 50%; width: 62%; aspect-ratio: 3/2; transform: translateX(-50%) rotate(-2deg); }
 
 
 .mq { overflow: hidden; padding: 26px 0; border-block: 2px solid var(--ink); background: var(--cream); }
