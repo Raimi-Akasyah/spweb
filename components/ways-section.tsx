@@ -21,8 +21,8 @@ export function WaysSection() {
         { className: "h3", label: "03 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
       ];
   const serviceLabels = bm
-    ? ["Koordinasi", "Pengacara", "Audio", "Komunikasi"]
-    : ["Coordination", "Emcee", "Audio", "Communication"];
+    ? ["Perancang Acara", "Koordinasi", "Pengacara", "Audio"]
+    : ["Event Planning", "Coordination", "Emcee", "Audio"];
 
   return (
     <>
