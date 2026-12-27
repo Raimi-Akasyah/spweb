@@ -6,10 +6,10 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { VideoCarousel, type CarouselVideo } from "@/components/video-carousel";
 
 const feedbackVideos: CarouselVideo[] = [
-  { src: "/videos/feedback-01.mp4", labelMs: "Maklum balas pelanggan 1", labelEn: "Customer feedback 1" },
-  { src: "/videos/feedback-02.mp4", labelMs: "Maklum balas pelanggan 2", labelEn: "Customer feedback 2" },
-  { src: "/videos/feedback-03.mp4", labelMs: "Maklum balas pelanggan 3", labelEn: "Customer feedback 3" },
-  { src: "/videos/feedback-04.mp4", labelMs: "Maklum balas pelanggan 4", labelEn: "Customer feedback 4" },
+  { src: "/videos/feedback-01.mp4", fallbackSrc: "/images/event-syafiq-izzaty.jpg", labelMs: "Maklum balas pelanggan 1", labelEn: "Customer feedback 1" },
+  { src: "/videos/feedback-02.mp4", fallbackSrc: "/images/event-ismal-farhan.jpg", labelMs: "Maklum balas pelanggan 2", labelEn: "Customer feedback 2" },
+  { src: "/videos/feedback-03.mp4", fallbackSrc: "/images/event-arisa-hakim.jpg", labelMs: "Maklum balas pelanggan 3", labelEn: "Customer feedback 3" },
+  { src: "/videos/feedback-04.mp4", fallbackSrc: "/images/event-syafiq-izzaty-02.jpg", labelMs: "Maklum balas pelanggan 4", labelEn: "Customer feedback 4" },
 ];
 
 export function ClosingSection() {
@@ -32,7 +32,7 @@ export function ClosingSection() {
               {bm ? "Bincang di WhatsApp" : "Discuss on WhatsApp"} <ArrowUpRight className="i" aria-hidden="true" />
             </WhatsAppButton>
           </div>
-          <VideoCarousel videos={feedbackVideos} className="video-carousel--feedback" showSides={false} />
+          <VideoCarousel videos={feedbackVideos} className="video-carousel--feedback" showSides={true} />
         </div>
       </div>
     </section>
