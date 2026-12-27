@@ -12,7 +12,7 @@ export function WaysSection() {
   const pageCards = bm
     ? [
         { className: "h1", label: "01 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama, dengan koordinasi sehingga 8 jam.", link: "/packages", action: "Lihat Pakej" },
-        { className: "h2", label: "02 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Pasukan" },
+        { className: "h2", label: "02 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Kami" },
         { className: "h3", label: "03 · Pengalaman Sebenar", title: "Portfolio Acara", description: "Lihat nama acara, jenis acara dan skop tugas yang dijalankan pasukan kami.", link: "/gallery", action: "Lihat Portfolio" },
       ]
     : [
