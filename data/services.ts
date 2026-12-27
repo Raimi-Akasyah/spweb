@@ -1,11 +1,11 @@
 export const services = [
   {
     number: "01",
-    title: "Pengurusan & Koordinasi Acara",
-    titleEn: "Event Management & Coordination",
+    title: "Event Coordinator",
+    titleEn: "Event Coordinator",
     description: "Kami susun atur cara, selaraskan vendor dan tetapkan peranan pasukan supaya setiap segmen berjalan mengikut jadual.",
     descriptionEn: "We organise the run of show, coordinate vendors and assign clear crew roles so every segment stays on schedule.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang Pengurusan & Koordinasi Acara.",
+    message: "Hi SenangPlanner, saya ingin bertanya tentang khidmat Event Coordinator.",
     messageEn: "Hi Senang Planners, I would like to ask about event management and coordination.",
   },
   {

@@ -30,7 +30,10 @@ export function WaysSection() {
         <div className="w">
           <h2 className="rv">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami." : "Services."}</span></h2>
           <div className="stk">
-            {services.map((service, index) => (
+            {services.map((service) => {
+              if (service.number === "03") return null;
+              const index = services.findIndex((item) => item.number === service.number);
+              return (
               <article
                 className={`sc service-card--${index}`}
                 style={{ top: `calc(132px + ${index * 14}px)`, zIndex: index + 1 }}
@@ -48,8 +51,14 @@ export function WaysSection() {
                     {bm ? "Tanya Perkhidmatan Ini" : "Ask About This Service"} <ArrowUpRight className="i" aria-hidden="true" />
                   </WhatsAppButton>
                 </div>
+                <div className="service-stamp" aria-hidden="true">
+                    <span>Senang Planners · {service.number}</span>
+                    <strong>{service.number}</strong>
+                    <span>{serviceLabels[index]}</span>
+                </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
