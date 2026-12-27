@@ -19,11 +19,16 @@ import {
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { useLanguage } from "@/components/language-provider";
 
-const monthNames = [
+const bmMonthNames = [
   "Januari", "Februari", "Mac", "April", "Mei", "Jun",
   "Julai", "Ogos", "September", "Oktober", "November", "Disember",
 ];
-const weekDays = ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Aha"];
+const enMonthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+const bmWeekDays = ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Aha"];
+const enWeekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 function currentMonth() {
   const now = new Date();
@@ -44,6 +49,8 @@ function shiftMonth(month: string, delta: number) {
 function DateSection() {
   const { language } = useLanguage();
   const bm = language === "bm";
+  const monthNames = bm ? bmMonthNames : enMonthNames;
+  const weekDays = bm ? bmWeekDays : enWeekDays;
   const [month, setMonth] = useState(currentMonth);
   const [dates, setDates] = useState<AvailabilityDate[]>(availabilityFallback);
   const [loadedMonth, setLoadedMonth] = useState<string | null>(null);
@@ -80,7 +87,7 @@ function DateSection() {
           if (!active) return;
           setError(cause instanceof Error
             ? cause.message
-            : "Ketersediaan tarikh tidak dapat dimuatkan.");
+            : bm ? "Ketersediaan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
         })
         .finally(() => {
           if (active) setLoading(false);
@@ -120,7 +127,7 @@ function DateSection() {
       })
       .catch((cause: unknown) => {
         if (!active || (cause instanceof DOMException && cause.name === "AbortError")) return;
-        setError(cause instanceof Error ? cause.message : "Ketersediaan tarikh tidak dapat dimuatkan.");
+        setError(cause instanceof Error ? cause.message : bm ? "Ketersediaan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -130,7 +137,7 @@ function DateSection() {
       active = false;
       controller.abort();
     };
-  }, [bookingEndpoint, month]);
+  }, [bookingEndpoint, month, bm]);
 
   const days = useMemo(() => {
     const [year, monthNumber] = month.split("-").map(Number);
@@ -158,10 +165,10 @@ function DateSection() {
   }
 
   function statusLabel(status?: AvailabilityStatus) {
-    if (status === "kosong") return "Slot masih ada!";
-    if (status === "hampir-penuh") return "Hampir penuh — sahkan segera.";
-    if (status === "penuh") return "Tarikh ini sudah penuh.";
-    return "Status belum disahkan. Teruskan untuk semakan.";
+    if (status === "kosong") return bm ? "Slot masih ada!" : "Available!";
+    if (status === "hampir-penuh") return bm ? "Hampir penuh — sahkan segera." : "Nearly full — confirm promptly.";
+    if (status === "penuh") return bm ? "Tarikh ini sudah penuh." : "This date is fully booked.";
+    return bm ? "Status belum disahkan. Teruskan untuk semakan." : "Status not yet confirmed. Please continue for a review.";
   }
 
   return (
@@ -199,15 +206,15 @@ function DateSection() {
           </div>
           <div className="cal rv">
             <div className="ch">
-              <button className="ar" type="button" onClick={() => moveMonth(-1)} disabled={previousMonthDisabled} aria-label="Bulan sebelum">
+              <button className="ar" type="button" onClick={() => moveMonth(-1)} disabled={previousMonthDisabled} aria-label={bm ? "Bulan sebelum" : "Previous month"}>
                 <ArrowLeft className="i" />
               </button>
               <b>{monthTitle}</b>
-              <button className="ar" type="button" onClick={() => moveMonth(1)} aria-label="Bulan seterusnya">
+              <button className="ar" type="button" onClick={() => moveMonth(1)} aria-label={bm ? "Bulan seterusnya" : "Next month"}>
                 <ArrowRight className="i" />
               </button>
             </div>
-            <div className="cg" role="grid" aria-label={`Tarikh ${monthTitle}`}>
+            <div className="cg" role="grid" aria-label={`${bm ? "Tarikh" : "Dates"} ${monthTitle}`}>
               {weekDays.map((day) => <span key={day}>{day}</span>)}
               {days.map((day, index) => {
                 if (!day) return <i key={`empty-${index}`} aria-hidden="true" />;
@@ -230,7 +237,7 @@ function DateSection() {
                     key={date}
                     onClick={() => setSelectedDate(date)}
                     disabled={isPast || isFull || !hasAvailability}
-                    aria-label={`${day} ${monthNames[monthNumber - 1]} ${year}${isPast ? ", tarikh lepas" : isFull ? ", sudah ditempah" : status ? `, ${statusLabel(status)}` : ""}`}
+                    aria-label={`${day} ${monthNames[monthNumber - 1]} ${year}${isPast ? bm ? ", past date" : ", tarikh lepas" : isFull ? bm ? ", already booked" : ", sudah ditempah" : status ? `, ${statusLabel(status)}` : ""}`}
                     aria-pressed={selectedDate === date}
                   >
                     {day}
@@ -238,23 +245,23 @@ function DateSection() {
                 );
               })}
             </div>
-            <div className="lg" aria-label="Petunjuk ketersediaan">
-              <span><i />Kosong</span>
-              <span><i className="few" />Hampir penuh</span>
-              <span><i className="full" />Ditempah</span>
-              <span><i className="past" />Tarikh lepas</span>
+            <div className="lg" aria-label={bm ? "Petunjuk ketersediaan" : "Availability legend"}>
+              <span><i />{bm ? "Kosong" : "Available"}</span>
+              <span><i className="few" />{bm ? "Hampir penuh" : "Nearly full"}</span>
+              <span><i className="full" />{bm ? "Ditempah" : "Booked"}</span>
+              <span><i className="past" />{bm ? "Tarikh lepas" : "Past date"}</span>
             </div>
             <p className="sel-status" aria-live="polite">
               {error
                 ? error
                 : loading
-                  ? "Sedang menyemak ketersediaan..."
+                  ? bm ? "Sedang menyemak ketersediaan..." : "Checking availability..."
                   : selectedDate
-                    ? `Tarikh dipilih: ${new Intl.DateTimeFormat("ms-MY", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${selectedDate}T12:00:00`))} — ${statusLabel(selectedStatus)}`
-                    : "Pilih satu tarikh untuk semak ketersediaan slot."}
+                    ? `${bm ? "Tarikh dipilih" : "Selected date"}: ${new Intl.DateTimeFormat(bm ? "ms-MY" : "en-MY", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${selectedDate}T12:00:00`))} — ${statusLabel(selectedStatus)}`
+                    : bm ? "Pilih satu tarikh untuk semak ketersediaan slot." : "Select a date to check availability."}
             </p>
             <Link className="btn gd" href={selectedDate ? `/booking?date=${selectedDate}` : "/booking"}>
-              Check Availability <ArrowUpRight className="i" aria-hidden="true" />
+              {bm ? "Semak Ketersediaan" : "Check Availability"} <ArrowUpRight className="i" aria-hidden="true" />
             </Link>
           </div>
         </div>
