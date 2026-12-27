@@ -12,15 +12,15 @@ export function GalleryPreview() {
   return (
     <section className="portfolio-preview" id="portfolio">
       <div className="w">
-        <div className="section-heading-row">
-          <div>
+        <div className="portfolio-preview__layout">
+          <div className="portfolio-preview__copy">
             <h2>{bm ? "Sorotan Momen Majlis Kami" : "Highlights of Our Celebrations"}</h2>
+            <Link className="btn bk sm" href="/gallery">
+              {bm ? "Lihat Semua" : "View All"} <ArrowUpRight className="i" aria-hidden="true" />
+            </Link>
           </div>
-          <Link className="btn bk sm" href="/gallery">
-            {bm ? "Lihat Semua" : "View All"} <ArrowUpRight className="i" aria-hidden="true" />
-          </Link>
+          <VideoCarousel className="video-carousel--portfolio" />
         </div>
-        <VideoCarousel className="video-carousel--portfolio" />
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-# spweb — SenangPlanner
+# spweb — SenangPlanners
 
 Editorial wedding and event planning website built with Next.js 15, TypeScript, and Tailwind CSS v4.
 
@@ -34,11 +34,11 @@ The booking backend targets spreadsheet `1fBxefY_vrzAwi8JYqa_kwp3-PjppFrwJUe87Pm
 3. Deploy as a **Web app**, execute as your account, and allow access to **Anyone** so the public site can submit. Copy the deployment URL ending in `/exec` (it is different from the project/editor URL).
 4. Set `NEXT_PUBLIC_APPS_SCRIPT_URL` to that `/exec` URL in `.env.local` for local development. In GitHub, set it under **Settings → Secrets and variables → Actions → Variables**, then run **Deploy to GitHub Pages**.
 
-Payment-proof uploads are limited to 10 MB and common image formats. Files stay private in the Drive folder; the sheet stores their Drive links. Confirm the full payment terms and account instructions before launch. The Google Form's account information is not automatically captured by this custom form; email is an optional field.
+Payment-proof uploads are limited to 10 MB and common image formats. Files stay private in the Drive folder; the sheet stores their Drive links. The booking form displays the 16-section service terms supplied by the client. Confirm deposit and balance amounts, payment schedule, and account instructions before launch. The Google Form's account information is not automatically captured by this custom form; email is an optional field.
 
 The script uses a honeypot, validates fields and uploaded image signatures, serializes booking writes with a lock, and checks for date conflicts. Because the endpoint is public, monitor the sheet and Drive folder for spam. Do not collect sensitive personal information in booking notes. A static GitHub Pages site cannot securely write to Sheets on its own; the Apps Script web app is the required backend.
 
-The source form's payment instructions say full payment is due one day before the event, while its terms also allow payment on the event day. Resolve this difference and confirm the summarized terms and payment amounts before publishing.
+The source form's payment instructions say full payment is due one day before the event, while its terms also allow payment on the event day. Reconcile this with the service terms' balance-payment timing before launch.
 
 ## GitHub Pages deployment
 
@@ -46,7 +46,7 @@ The `main` branch deploys through `.github/workflows/deploy.yml` to `https://rai
 
 ## Before launch
 
-- Verify testimonial copy and payment terms before launch.
+- Verify testimonial copy, payment schedule and amounts before launch.
 - Add the real Google Maps review URL; social and WhatsApp links are sourced from Linktree.
 - Confirm photo, review and reel permissions.
 - Set the production site URL and deploy/configure the Apps Script `/exec` URL.

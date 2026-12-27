@@ -26,7 +26,7 @@ export function ClosingSection() {
           <div>
             <h2 className="rv">{bm ? "Mereka sudah, " : "Ready to plan "}<span className="ser">{bm ? "anda bila?" : "your event?"}</span></h2>
             <p>{bm
-              ? "Kongsikan jenis acara, tarikh, lokasi dan anggaran tetamu. Kami akan semak ketersediaan pasukan dan sediakan sebut harga mengikut keperluan anda."
+              ? "Dengar apa kata mereka dan jom bincang untuk majlis anda pula."
               : "Share your event type, date, venue and estimated guest count. We will check team availability and prepare a quote based on your needs."}</p>
             <WhatsAppButton className="btn bk" variant="dark" message={message}>
               {bm ? "Bincang di WhatsApp" : "Discuss on WhatsApp"} <ArrowUpRight className="i" aria-hidden="true" />

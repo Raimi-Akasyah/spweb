@@ -2,21 +2,21 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { availabilityFallback } from "@/data/availability";
+import { serviceTerms } from "@/data/terms";
 import {
   fetchAvailabilityMonth,
   readCachedAvailability,
 } from "@/lib/availability-client";
-import { publicAssetPath } from "@/lib/public-asset";
 import {
   getAvailabilityForMonth,
   parseAvailabilityCsv,
   type AvailabilityDate,
   type AvailabilityStatus,
 } from "@/lib/availability";
-import { ImageLightbox } from "@/components/image-lightbox";
 
+const bookingPackageName = "Senang Wedding Package 2027";
 const monthNames = [
   "Januari", "Februari", "Mac", "April", "Mei", "Jun",
   "Julai", "Ogos", "September", "Oktober", "November", "Disember",
@@ -25,17 +25,12 @@ const weekDays = ["Isn", "Sel", "Rab", "Kha", "Jum", "Sab", "Aha"];
 const eventTypes = ["Nikah", "Sanding", "Nikah + Sanding", "Majlis Hari Jadi", "Lain-lain"];
 const serviceOptions = [
   "Emcee",
-  "Wedding Coordinator",
-  "Floor Manager",
-  "Crew",
-  "Bride Assistant",
-  "PA System + Audioman",
+  "Event Coordinator",
+  "Event Planner",
+  "PA System (including Audioman)",
+  "Audioman",
   "Lain-lain",
 ];
-const packageOptions = [
-  "Senang Wedding Package 2027",
-];
-
 type TicketDetails = {
   name: string;
   eventTime: string;
@@ -53,7 +48,7 @@ const emptyTicketDetails: TicketDetails = {
   eventTime: "",
   eventType: "",
   eventTypeOther: "",
-  packageName: "",
+  packageName: bookingPackageName,
   guestCount: "100",
   venue: "",
   services: [],
@@ -154,7 +149,7 @@ export function BookingWizard() {
     [selectedDate, ticketDetails.name, ticketDetails.venue, ticketType],
   );
   const ticketBars = useMemo(() => createTicketBars(ticketSeed), [ticketSeed]);
-  const ticketCode = `SP-${String((ticketSeed % 900000) + 100000)}`;
+  const ticketCode = `SNP-${String((ticketSeed % 900000) + 100000)}`;
   const refreshAvailability = useCallback(() => (
     fetchAvailabilityMonth(bookingEndpoint, month, true)
       .then((entries) => {
@@ -429,7 +424,6 @@ export function BookingWizard() {
     setValue("email", "aina.rahman@example.com");
     setValue("eventTypeOther", "");
     setValue("eventTime", "11:00pg - 3:00ptg");
-    setValue("packageName", "Senang Wedding Package 2027");
     setValue("guestCount", "300");
     setValue("venue", "Dewan Seri Putra, Bangi");
     setValue("serviceOther", "");
@@ -441,7 +435,7 @@ export function BookingWizard() {
     setBookingError("");
 
     form.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach((input) => {
-      input.checked = ["Emcee", "Wedding Coordinator", "Floor Manager", "Crew", "Bride Assistant", "PA System + Audioman"].includes(input.value);
+      input.checked = ["Emcee", "Event Coordinator", "Event Planner", "PA System (including Audioman)", "Audioman"].includes(input.value);
     });
     form.querySelectorAll<HTMLInputElement>('input[name="eventType"]').forEach((input) => {
       input.checked = input.value === "Nikah + Sanding";
@@ -485,10 +479,6 @@ export function BookingWizard() {
       }
       if (value("eventTime").length < 3) {
         setBookingError("Masukkan masa majlis.");
-        return false;
-      }
-      if (!value("packageName")) {
-        setBookingError("Sila pilih pakej.");
         return false;
       }
       if (value("venue").length < 2) {
@@ -746,16 +736,9 @@ export function BookingWizard() {
   return (
     <main className="booking-page">
       <div className="booking-page__wrap">
-        <header className="booking-page__header">
-          <Link className="booking-page__logo" href="/" aria-label="Senang Planners — Kami Datang, Anda Senang.">
-            <Image src={publicAssetPath("/images/senangplanner-logo.png")} alt="Senang Planners — Kami Datang, Anda Senang." width={372} height={219} unoptimized />
-          </Link>
-          <Link className="booking-page__home-link" href="/">← Laman utama</Link>
-        </header>
-
         <section className="booking-page__intro">
           <p className="booking-page__eyebrow">SENANGPLANNER · EVENT PASS</p>
-          <h1>Tempah majlis. <em>Macam beli tiket.</em></h1>
+          <h1>Tempah Majlis dengan Senang.</h1>
           <p className="booking-page__lead">
             Pilih tarikh, lengkapkan butiran dan sahkan bayaran. Satu borang, lima langkah, siap.
           </p>
@@ -811,6 +794,7 @@ export function BookingWizard() {
                 onSubmit={submitBooking}
               >
                 <input type="hidden" name="eventDate" value={selectedDate} readOnly />
+                <input type="hidden" name="packageName" value={bookingPackageName} readOnly />
                 <input ref={proofDataInputRef} type="hidden" name="proofData" />
                 <input ref={proofTypeInputRef} type="hidden" name="proofType" />
                 <input ref={proofNameInputRef} type="hidden" name="proofName" />
@@ -915,15 +899,6 @@ export function BookingWizard() {
                   </label>
                   <div className="booking-wizard__two">
                     <label className="booking-wizard__label">
-                      Pilihan pakej <small>wajib</small>
-                      <select name="packageName" defaultValue="">
-                        <option value="" disabled>Pilih pakej</option>
-                        {packageOptions.map((option) => (
-                          <option value={option} key={option}>{option}</option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="booking-wizard__label">
                       Masa majlis <small>wajib</small>
                       <input name="eventTime" placeholder="Contoh: 11:00pg - 3:00ptg" minLength={3} maxLength={80} />
                     </label>
@@ -936,14 +911,6 @@ export function BookingWizard() {
                       />
                     </label>
                   </div>
-                  <ImageLightbox
-                    src="/images/senang-wedding-package-2027.jpg"
-                    alt="Flyer Senang Wedding Package 2027"
-                    triggerLabel="Senang Wedding Package 2027 · tekan untuk besarkan flyer"
-                    className="booking-package-preview"
-                    width={768}
-                    height={1024}
-                  />
                   <label className="booking-wizard__label">
                     Lokasi / tempat
                     <input name="venue" maxLength={160} placeholder="Contoh: Dewan Seri Putra, Bangi" />
@@ -1019,7 +986,16 @@ export function BookingWizard() {
 
                 <section className={`booking-wizard__panel${step === 5 ? " is-active" : ""}`} aria-hidden={step !== 5}>
                   <h2>Pengesahan &amp; bayaran</h2>
-                  <p className="booking-wizard__sub">Langkah terakhir. Hampir siap.</p>
+                  <p className="booking-wizard__sub">
+                    Sila dapatkan full quotation daripada kami melalui{" "}
+                    <WhatsAppButton
+                      className="booking-wizard__whatsapp-link"
+                      variant="text"
+                      message="Hi SenangPlanners, saya ingin mendapatkan full quotation untuk majlis saya."
+                    >
+                      WhatsApp
+                    </WhatsAppButton>.
+                  </p>
                   <div className="booking-wizard__two">
                     <label className="booking-wizard__label">
                       Total bayaran deposit (RM)
@@ -1043,21 +1019,24 @@ export function BookingWizard() {
                     </span>
                   </label>
                   <p className="booking-wizard__sub">
-                    Sila buat bayaran mengikut maklumat akaun yang diberikan oleh pasukan SenangPlanner.
+                    Sila buat bayaran mengikut maklumat akaun yang diberikan oleh pasukan SenangPlanners.
                   </p>
                   <details className="booking-wizard__terms">
-                    <summary>Baca ringkasan terma &amp; syarat</summary>
-                    <ul>
-                      <li>Deposit tidak dikembalikan jika pelanggan membatalkan tempahan. Jika SenangPlanner membatalkan, deposit dipulangkan.</li>
-                      <li>Baki bayaran perlu dijelaskan mengikut tarikh yang dipersetujui dalam invois atau kontrak.</li>
-                      <li>Perubahan tarikh atau lokasi perlu dimaklumkan sekurang-kurangnya sebulan lebih awal dan tertakluk pada ketersediaan. Lokasi di luar KL dan Selangor mungkin dikenakan caj perjalanan.</li>
-                      <li>Caj perjalanan untuk majlis atau raptai dan penginapan, jika perlu, dimaklumkan berasingan.</li>
-                      <li>Tempoh servis maksimum ialah empat jam; masa tambahan dikenakan RM50 sejam. Lanjutan masa perlu dimaklumkan semasa majlis.</li>
-                      <li>Pelanggan bertanggungjawab menyediakan mikrofon, sistem audio yang berfungsi dan keperluan logistik. Penggunaan peralatan audio SenangPlanner boleh dikenakan caj tambahan.</li>
-                      <li>SenangPlanner tidak bertanggungjawab atas kerosakan atau kehilangan peralatan milik pihak lain.</li>
-                      <li>Skrip emcee mengikut tema yang dipersetujui. Perubahan besar selepas persetujuan awal mungkin dikenakan caj tambahan.</li>
-                    </ul>
-                    <p>Terma penuh dan jadual pembayaran perlu disahkan sebelum borang ini diterbitkan.</p>
+                    <summary>Terma &amp; Syarat Perkhidmatan</summary>
+                    <h3>SENANG PLANNERS</h3>
+                    {serviceTerms.map(({ title, points }) => (
+                      <div className="booking-wizard__terms-section" key={title}>
+                        <h4>{title}</h4>
+                        <ul>
+                          {points.map((point) => <li key={point}>{point}</li>)}
+                        </ul>
+                      </div>
+                    ))}
+                    <p className="booking-wizard__terms-signoff">
+                      <strong>SENANG PLANNERS</strong>
+                      <br />
+                      Kami datang, anda senang.
+                    </p>
                   </details>
                   <label className="booking-wizard__check">
                     <input name="consent" type="checkbox" value="yes" />
@@ -1069,7 +1048,7 @@ export function BookingWizard() {
                   </label>
                   <label className="booking-wizard__check">
                     <input name="terms" type="checkbox" value="payment-terms-accepted" />
-                    <span>Saya telah membaca dan bersetuju dengan terma bayaran, pembatalan, perubahan tarikh/lokasi dan durasi servis.</span>
+                    <span>Saya telah membaca, memahami dan bersetuju dengan terma dan syarat perkhidmatan di atas.</span>
                   </label>
                   <label className="booking-wizard__honeypot" aria-hidden="true" tabIndex={-1}>
                     Website
@@ -1096,7 +1075,7 @@ export function BookingWizard() {
               <div className="booking-ticket" aria-live="polite">
                 <div className="booking-ticket__top">
                   <div className="booking-ticket__label">
-                    <span>SenangPlanner · Event Pass</span>
+                    <span>SenangPlanners · Event Pass</span>
                     <span>{submitting ? "Sending" : "Preview"}</span>
                   </div>
                   <h2>

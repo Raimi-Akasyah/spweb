@@ -5,7 +5,7 @@ export const services = [
     titleEn: "Event Planner",
     description: "Merangka konsep dan jadual keseluruhan majlis untuk memastikan setiap aspek berjalan mengikut visi anda.",
     descriptionEn: "We develop the event concept and schedule to ensure every detail reflects your vision.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang khidmat Event Planner.",
+    message: "Hi SenangPlanners, saya ingin bertanya tentang khidmat Event Planner.",
     messageEn: "Hi Senang Planners, I would like to ask about event planning services.",
   },
   {
@@ -14,7 +14,7 @@ export const services = [
     titleEn: "Event Coordinator",
     description: "Menjalankan penyelarasan vendor, pasukan dan susun atur pada hari majlis supaya setiap segmen berjalan teratur.",
     descriptionEn: "We coordinate vendors, team members and on-site logistics to ensure every segment runs smoothly.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang khidmat Event Coordinator.",
+    message: "Hi SenangPlanners, saya ingin bertanya tentang khidmat Event Coordinator.",
     messageEn: "Hi Senang Planners, I would like to ask about event coordination services.",
   },
   {
@@ -23,7 +23,7 @@ export const services = [
     titleEn: "Event Host / Emcee",
     description: "Menyampaikan majlis secara profesional untuk acara korporat, makan malam, pelancaran, akad nikah dan persandingan.",
     descriptionEn: "Professional hosting for corporate events, dinners, product launches, akad nikah ceremonies and wedding receptions.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang khidmat Pengacara Majlis.",
+    message: "Hi SenangPlanners, saya ingin bertanya tentang khidmat Pengacara Majlis.",
     messageEn: "Hi Senang Planners, I would like to ask about your emcee services.",
   },
   {
@@ -32,7 +32,7 @@ export const services = [
     titleEn: "PA System & Audio Technician",
     description: "Sistem bunyi bersama audioman, atau khidmat audioman untuk lokasi yang sudah menyediakan PA sistem.",
     descriptionEn: "Sound system with an audio technician, or an audio technician for venues that already provide a PA system.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang PA Sistem & Audioman.",
+    message: "Hi SenangPlanners, saya ingin bertanya tentang PA Sistem & Audioman.",
     messageEn: "Hi Senang Planners, I would like to ask about the PA system and audio technician service.",
   },
 ];

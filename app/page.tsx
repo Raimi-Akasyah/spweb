@@ -4,7 +4,6 @@ import { DateSection, Hero } from "@/components/hero";
 import { GalleryPreview } from "@/components/gallery-preview";
 import { SiteHeader } from "@/components/site-header";
 import { WaysSection } from "@/components/ways-section";
-import { WeddingPackagePreview } from "@/components/wedding-package-preview";
 
 export default function Home() {
   return (
@@ -12,9 +11,8 @@ export default function Home() {
       <SiteHeader />
       <main id="top">
         <Hero />
-        <DateSection />
         <WaysSection />
-        <WeddingPackagePreview />
+        <DateSection />
         <GalleryPreview />
         <ClosingSection />
       </main>

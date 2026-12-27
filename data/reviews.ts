@@ -7,7 +7,7 @@ export const reviews = [
     package: "Pakej Signature",
   },
   {
-    quote: "Bajet kami tight sikit tapi team SenangPlanner pandai susun priority. Result dia nampak lagi mahal daripada kos sebenar!",
+    quote: "Bajet kami tight sikit tapi team SenangPlanners pandai susun priority. Result dia nampak lagi mahal daripada kos sebenar!",
     name: "Farah & Danial",
     place: "Subang Jaya · 450 pax",
     source: "WhatsApp Review · Verified",

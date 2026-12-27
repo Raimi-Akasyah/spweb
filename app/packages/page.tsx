@@ -4,7 +4,7 @@ import { PackagesSection } from "@/components/packages-section";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Pakej & Vibe · SenangPlanner",
+  title: "Pakej & Vibe · SenangPlanners",
   description: "Teroka pakej majlis, add-on dan jawapan kepada soalan lazim.",
 };
 

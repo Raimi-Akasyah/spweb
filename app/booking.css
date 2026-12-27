@@ -49,45 +49,6 @@
   padding: 16px 18px 28px;
 }
 
-.booking-page__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0 16px;
-}
-
-.booking-page__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--booking-ink);
-  text-decoration: none;
-}
-
-.booking-page__logo img {
-  display: block;
-  width: 150px;
-  height: 88px;
-  object-fit: contain;
-}
-
-.booking-page__home-link {
-  padding: 8px 14px;
-  border: 1.5px solid var(--booking-ink);
-  border-radius: 99px;
-  color: var(--booking-ink);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
-.booking-page__home-link:hover {
-  background: var(--booking-ink);
-  color: white;
-}
-
 .booking-page__intro {
   margin-bottom: 12px;
 }
@@ -200,6 +161,12 @@
   color: var(--booking-muted);
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+.booking-wizard__whatsapp-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .booking-wizard__notice {
@@ -409,33 +376,6 @@
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.booking-package-preview {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 4px 0 18px;
-  padding: 12px;
-  border: 1px solid var(--booking-line);
-  border-radius: 14px;
-  background: var(--booking-bg);
-  color: var(--booking-ink);
-  font: inherit;
-  text-align: left;
-  cursor: zoom-in;
-}
-
-.booking-package-preview img {
-  width: 72px;
-  height: 96px;
-  flex: none;
-  border: 1px solid var(--booking-line);
-  border-radius: 8px;
-  object-fit: cover;
-  object-position: top;
-}
-
-.booking-package-preview span { font-weight: 700; }
-
 .booking-wizard__label textarea {
   min-height: 92px;
   resize: vertical;
@@ -600,6 +540,27 @@
 .booking-wizard__terms summary {
   cursor: pointer;
   font-weight: 600;
+}
+
+.booking-wizard__terms h3 {
+  margin: 18px 0 4px;
+  color: var(--booking-ink);
+  font-size: 0.95rem;
+}
+
+.booking-wizard__terms-section h4 {
+  margin: 18px 0 6px;
+  color: var(--booking-ink);
+  font-size: 0.88rem;
+}
+
+.booking-wizard__terms-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.booking-wizard__terms-signoff {
+  margin: 22px 0 4px;
 }
 
 .booking-wizard__terms p,
@@ -994,11 +955,7 @@
 
 @media (min-width: 900px) {
   .booking-page__wrap {
-    padding-top: 12px;
-  }
-
-  .booking-page__header {
-    padding-bottom: 8px;
+    padding-top: 130px;
   }
 
   .booking-page__intro {
@@ -1027,16 +984,6 @@
     padding-inline: 14px;
   }
 
-  .booking-page__home-link {
-    padding-inline: 10px;
-    font-size: 10px;
-  }
-
-  .booking-page__logo img {
-    width: 124px;
-    height: 74px;
-  }
-
   .booking-wizard__card {
     padding: 18px;
   }
@@ -1063,6 +1010,18 @@
     min-height: 44px;
     padding-inline: 16px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .booking-page__wrap {
+    padding-top: 150px;
+  }
+}
+
+@media (max-width: 700px) {
+  .booking-page__wrap {
+    padding-top: 216px;
   }
 }
 

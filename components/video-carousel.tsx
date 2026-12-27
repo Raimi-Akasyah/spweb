@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
 
@@ -12,7 +12,7 @@ const portfolioVideos: CarouselVideo[] = [
   { src: "/videos/portfolio-01.mp4", fallbackSrc: "/images/event-syafiq-izzaty.jpg", labelMs: "Video Portfolio 1", labelEn: "Portfolio Video 1" },
   { src: "/videos/portfolio-02.mp4", fallbackSrc: "/images/event-ismal-farhan.jpg", labelMs: "Video Portfolio 2", labelEn: "Portfolio Video 2" },
   { src: "/videos/portfolio-03.mp4", fallbackSrc: "/images/event-arisa-hakim.jpg", labelMs: "Video Portfolio 3", labelEn: "Portfolio Video 3" },
-  { src: "/videos/portfolio-04.mp4", fallbackSrc: "/images/event-syafiq-izzaty-02.jpg", labelMs: "Video Portfolio 4", labelEn: "Portfolio Video 4" },
+  { src: "/videos/portfolio-whatsapp-2026-12-27.mp4", fallbackSrc: "/images/event-syafiq-izzaty-02.jpg", labelMs: "Video Portfolio 4", labelEn: "Portfolio Video 4" },
 ];
 
 function SidePreview({ src, fallbackSrc }: { src: string; fallbackSrc: string }) {
@@ -23,13 +23,13 @@ function SidePreview({ src, fallbackSrc }: { src: string; fallbackSrc: string })
     const canvas = document.createElement("canvas");
     let cancelled = false;
 
-    function setPreviewFrame() {
+    function seekToPreviewFrame() {
       if (cancelled || !Number.isFinite(video.duration) || video.duration <= 0) return;
-      video.currentTime = Math.min(3, video.duration * 0.15);
+      video.currentTime = Math.min(video.duration * 0.5, video.duration - 0.1);
     }
 
-    function captureFrame() {
-      if (cancelled) return;
+    function capturePreviewFrame() {
+      if (cancelled || !video.videoWidth || !video.videoHeight) return;
       canvas.width = Math.max(320, Math.min(video.videoWidth, 720));
       canvas.height = Math.round(canvas.width * (video.videoHeight / video.videoWidth));
       const context = canvas.getContext("2d");
@@ -40,10 +40,10 @@ function SidePreview({ src, fallbackSrc }: { src: string; fallbackSrc: string })
 
     video.muted = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = "metadata";
     video.src = publicAssetPath(src);
-    video.addEventListener("loadeddata", setPreviewFrame);
-    video.addEventListener("seeked", captureFrame);
+    video.addEventListener("loadedmetadata", seekToPreviewFrame);
+    video.addEventListener("seeked", capturePreviewFrame);
     video.load();
 
     return () => {
@@ -72,6 +72,7 @@ export function VideoCarousel({
   const { language } = useLanguage();
   const bm = language === "bm";
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMuted, setIsMuted] = useState(true);
   const activeVideoRef = useRef<HTMLVideoElement>(null);
 
   const previousIndex = (activeIndex - 1 + videos.length) % videos.length;
@@ -92,6 +93,14 @@ export function VideoCarousel({
     setActiveIndex(nextIndex);
   }
 
+  function toggleSound() {
+    const video = activeVideoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  }
+
   return (
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
       {showSides && (
@@ -104,13 +113,24 @@ export function VideoCarousel({
           ref={activeVideoRef}
           key={videos[activeIndex].src}
           src={publicAssetPath(videos[activeIndex].src)}
-          muted
+          muted={isMuted}
           autoPlay
           playsInline
           preload="auto"
           onEnded={showNext}
           aria-label={bm ? videos[activeIndex].labelMs : videos[activeIndex].labelEn}
         />
+        <button
+          className="video-carousel__sound"
+          type="button"
+          onClick={toggleSound}
+          aria-label={bm
+            ? isMuted ? "Hidupkan bunyi video" : "Matikan bunyi video"
+            : isMuted ? "Turn video sound on" : "Turn video sound off"}
+          aria-pressed={!isMuted}
+        >
+          {isMuted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+        </button>
       </div>
       {showSides && (
         <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>

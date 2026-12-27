@@ -257,11 +257,10 @@ function validateBooking_(parameters, parameterLists) {
   if (venue.length < 2 || venue.length > 160) throw new Error("Masukkan lokasi majlis (2–160 aksara).");
   const allowedServices = [
     "Emcee",
-    "Wedding Coordinator",
-    "Floor Manager",
-    "Crew",
-    "Bride Assistant",
-    "PA System + Audioman",
+    "Event Coordinator",
+    "Event Planner",
+    "PA System (including Audioman)",
+    "Audioman",
     "Lain-lain",
   ];
   if (!services.length || services.some(function (service) {
@@ -374,7 +373,7 @@ function getPaymentProofFolder_() {
   const folderId = properties.getProperty("PAYMENT_PROOFS_FOLDER_ID");
   if (folderId) return DriveApp.getFolderById(folderId);
 
-  const folder = DriveApp.createFolder("SenangPlanner Payment Proofs");
+  const folder = DriveApp.createFolder("SenangPlanners Payment Proofs");
   properties.setProperty("PAYMENT_PROOFS_FOLDER_ID", folder.getId());
   return folder;
 }

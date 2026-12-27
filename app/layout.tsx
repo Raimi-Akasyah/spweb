@@ -34,17 +34,17 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "SenangPlanner — Wedding & Event Management",
+  title: "SenangPlanners — Wedding & Event Management",
   description:
-    "Majlis impian, stress tak payah. Pilih tarikh dan book wedding anda dengan SenangPlanner.",
+    "Majlis impian, stress tak payah. Pilih tarikh dan book wedding anda dengan SenangPlanners.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
   ),
   openGraph: {
-    title: "SenangPlanner — Majlis impian. Stress? Tak payah.",
+    title: "SenangPlanners — Majlis impian. Stress? Tak payah.",
     description:
     "You bring the butterflies. Kami uruskan the timeline, vendors dan last-minute plot twist.",
-    siteName: "SenangPlanner",
+    siteName: "SenangPlanners",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
