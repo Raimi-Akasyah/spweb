@@ -178,8 +178,8 @@ function DateSection() {
           <div>
             <h2 className="rv">{bm ? "Ada Majlis? " : "Planning an Occasion? "}<span className="ser mk">{bm ? "Jom Kita Rancang!" : "Let’s Plan It Together!"}</span></h2>
             <p className="rv">{bm
-              ? "Setiap majlis ada cerita tersendiri. Sama ada majlis perkahwinan, sambutan istimewa atau acara korporat, kami sedia membantu anda merancangnya. Pilih tarikh, isi butiran dan mari cipta kenangan bersama!"
-              : "Every occasion has its own story. Whether you are planning a wedding, a special celebration or a corporate event, our team is ready to help. Choose a date, provide the details and create lasting memories together."}</p>
+              ? "Setiap majlis ada cerita tersendiri. Sama ada majlis perkahwinan, sambutan istimewa atau acara korporat, kami sedia membantu anda merancangnya. Pilih tarikh, isi butiran dan kami datang anda senang."
+              : "Every occasion has its own story. Whether you are planning a wedding, a special celebration or a corporate event, our team is ready to help. Choose a date, provide the details and leave the rest to us."}</p>
             <div className="sg rv">
               <div>
                 <i>1</i>
