@@ -14,14 +14,13 @@ export function GalleryPreview() {
       <div className="w">
         <div className="section-heading-row">
           <div>
-            <p className="ey">{bm ? "Portfolio Acara" : "Event Portfolio"}</p>
-            <h2>{bm ? "Acara yang Pernah " : "Events We Have "}<span className="ser mk">{bm ? "Kami Kendalikan" : "Managed"}</span></h2>
+            <h2>{bm ? "Sorotan Momen Majlis Kami" : "Highlights of Our Celebrations"}</h2>
           </div>
           <Link className="btn bk sm" href="/gallery">
             {bm ? "Lihat Semua" : "View All"} <ArrowUpRight className="i" aria-hidden="true" />
           </Link>
         </div>
-        <VideoCarousel />
+        <VideoCarousel className="video-carousel--portfolio" />
       </div>
     </section>
   );

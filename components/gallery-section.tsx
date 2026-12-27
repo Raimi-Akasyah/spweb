@@ -11,8 +11,7 @@ export function GallerySection() {
     <>
       <header className="ph">
         <div className="w">
-          <div className="pill">{bm ? "Senang Planners · Portfolio Acara" : "Senang Planners · Event Portfolio"}</div>
-          <h1>{bm ? "Acara yang Pernah " : "Events We Have "}<span className="ser mk">{bm ? "Kami Kendalikan" : "Managed"}</span></h1>
+          <h1>{bm ? "Sorotan Momen Majlis Kami" : "Highlights of Our Celebrations"}</h1>
           <p className="sub">{bm
             ? "Lihat acara sebenar yang pernah dikendalikan oleh pasukan Senang Planners."
             : "Explore real events handled by the Senang Planners team."}</p>
@@ -20,7 +19,7 @@ export function GallerySection() {
       </header>
       <section className="gallery-section" id="portfolio">
         <div className="w">
-          <VideoCarousel />
+          <VideoCarousel className="video-carousel--portfolio" />
         </div>
       </section>
     </>
