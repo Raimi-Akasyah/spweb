@@ -199,8 +199,8 @@ function DateSection() {
                 <i>3</i>
                 <strong>{bm ? "Sahkan Tempahan" : "Confirm Your Booking"}</strong>
                 <span>{bm
-                  ? "Semak butiran tempahan anda dan sahkan tarikh untuk memulakan perjalanan perancangan majlis anda."
-                  : "Review your booking details and confirm the date to begin planning your occasion."}</span>
+                  ? "Semak butiran tempahan anda dan sahkan tarikh."
+                  : "Review your booking details and confirm the date."}</span>
               </div>
             </div>
           </div>
