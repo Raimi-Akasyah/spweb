@@ -1,14 +1,11 @@
 "use client";
 
 import { team, teamProfiles } from "@/data/team";
-import { about } from "@/data/about";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 import { useLanguage } from "@/components/language-provider";
 
 export function TeamSection() {
   const { language } = useLanguage();
   const bm = language === "bm";
-  const benefits = bm ? about.benefits : about.benefitsEn;
 
   return (
     <section className="team-section">
@@ -38,20 +35,6 @@ export function TeamSection() {
               <span aria-hidden="true">↗</span>
             </a>
           ))}
-        </div>
-        <div className="team-after">
-          <div className="team-benefits">
-            <span className="ey">{bm ? "Bagaimana Kami Membantu" : "How We Help"}</span>
-            <ul>{benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}</ul>
-            <WhatsAppButton
-              className="btn bk sm"
-              message={bm
-                ? "Hi Senang Planners! Saya ingin bertanya tentang pasukan acara."
-                : "Hi Senang Planners! I would like to ask about your event team."}
-            >
-              {bm ? "Hubungi Pasukan Kami" : "Contact Our Team"}
-            </WhatsAppButton>
-          </div>
         </div>
       </div>
     </section>
