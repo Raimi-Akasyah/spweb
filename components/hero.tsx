@@ -87,7 +87,7 @@ function DateSection() {
           if (!active) return;
           setError(cause instanceof Error
             ? cause.message
-            : bm ? "Ketersediaan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
+            : bm ? "Kekosongan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
         })
         .finally(() => {
           if (active) setLoading(false);
@@ -127,7 +127,7 @@ function DateSection() {
       })
       .catch((cause: unknown) => {
         if (!active || (cause instanceof DOMException && cause.name === "AbortError")) return;
-        setError(cause instanceof Error ? cause.message : bm ? "Ketersediaan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
+        setError(cause instanceof Error ? cause.message : bm ? "Kekosongan tarikh tidak dapat dimuatkan." : "Date availability could not be loaded.");
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -185,7 +185,7 @@ function DateSection() {
                 <i>1</i>
                 <strong>{bm ? "Pilih Tarikh" : "Choose Your Date"}</strong>
                 <span>{bm
-                  ? "Cari tarikh pilihan anda dan semak ketersediaan slot untuk majlis anda."
+                  ? "Cari tarikh pilihan anda dan semak kekosongan slot untuk majlis anda."
                   : "Select your preferred date and check available slots for your occasion."}</span>
               </div>
               <div>
@@ -245,7 +245,7 @@ function DateSection() {
                 );
               })}
             </div>
-            <div className="lg" aria-label={bm ? "Petunjuk ketersediaan" : "Availability legend"}>
+            <div className="lg" aria-label={bm ? "Petunjuk kekosongan" : "Availability legend"}>
               <span><i />{bm ? "Kosong" : "Available"}</span>
               <span><i className="few" />{bm ? "Hampir penuh" : "Nearly full"}</span>
               <span><i className="full" />{bm ? "Ditempah" : "Booked"}</span>
@@ -255,13 +255,13 @@ function DateSection() {
               {error
                 ? error
                 : loading
-                  ? bm ? "Sedang menyemak ketersediaan..." : "Checking availability..."
+                  ? bm ? "Sedang menyemak kekosongan..." : "Checking availability..."
                   : selectedDate
                     ? `${bm ? "Tarikh dipilih" : "Selected date"}: ${new Intl.DateTimeFormat(bm ? "ms-MY" : "en-MY", { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${selectedDate}T12:00:00`))} — ${statusLabel(selectedStatus)}`
-                    : bm ? "Pilih satu tarikh untuk semak ketersediaan slot." : "Select a date to check availability."}
+                    : bm ? "Pilih satu tarikh untuk menyemak kekosongan slot." : "Select a date to check availability."}
             </p>
             <Link className="btn gd" href={selectedDate ? `/booking?date=${selectedDate}` : "/booking"}>
-              {bm ? "Semak Ketersediaan" : "Check Availability"} <ArrowUpRight className="i" aria-hidden="true" />
+              {bm ? "Semak Kekosongan" : "Check Availability"} <ArrowUpRight className="i" aria-hidden="true" />
             </Link>
           </div>
         </div>
