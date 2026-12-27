@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { galleryEvents } from "@/data/gallery";
-import { publicAssetPath } from "@/lib/public-asset";
 import { useLanguage } from "@/components/language-provider";
+import { VideoCarousel } from "@/components/video-carousel";
 
 export function GalleryPreview() {
   const { language } = useLanguage();
@@ -23,29 +21,7 @@ export function GalleryPreview() {
             {bm ? "Lihat Semua" : "View All"} <ArrowUpRight className="i" aria-hidden="true" />
           </Link>
         </div>
-        <div className="event-grid event-grid--preview">
-          {galleryEvents.slice(0, 3).map((event) => (
-            <article className="event-card" key={event.linkUrl ?? event.image}>
-              <div className="fr event-card__image" style={{ aspectRatio: `${event.width} / ${event.height}` }}>
-                <Image
-                  src={publicAssetPath(event.image)}
-                  alt={event.alt}
-                  width={event.width}
-                  height={event.height}
-                  sizes="(max-width: 700px) 100vw, 33vw"
-                />
-              </div>
-              <div className="event-card__details">
-                <span className="ey">{bm ? event.eventTypeMs : event.eventTypeEn}</span>
-                <h3>{event.title.replace(/ · Foto \d+$/, "")}</h3>
-                <p>{event.caption.replace(/ · Foto \d+$/, "")}</p>
-                {(bm ? event.scopeMs : event.scopeEn) && (
-                  <small>{bm ? event.scopeMs : event.scopeEn}</small>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+        <VideoCarousel />
       </div>
     </section>
   );
