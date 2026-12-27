@@ -944,12 +944,24 @@
     padding: 30px;
   }
 
+  .booking-page__aside {
+    order: 0;
+  }
+
   .booking-wizard__two {
     grid-template-columns: 1fr 1fr;
   }
 
   .booking-wizard__tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 760px) {
+  .booking-page__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr);
+    gap: 18px;
+    align-items: start;
   }
 }
 
@@ -974,7 +986,7 @@
 
   .booking-page__aside {
     position: sticky;
-    top: 20px;
+    top: 150px;
     order: 0;
   }
 }
@@ -1021,7 +1033,7 @@
 
 @media (max-width: 700px) {
   .booking-page__wrap {
-    padding-top: 216px;
+    padding-top: 168px;
   }
 }
 
