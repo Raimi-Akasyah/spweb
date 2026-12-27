@@ -1,4 +1,4 @@
-# spweb — SenangPlanners
+# Senang Planners
 
 Editorial wedding and event planning website built with Next.js 15, TypeScript, and Tailwind CSS v4.
 
@@ -23,7 +23,7 @@ The hero, team, vision/mission and package areas use images supplied for Senang 
 
 ## Booking storage and calendar
 
-The homepage's **Book Event** and **Pick your date** buttons open the five-step event-pass wizard at `/booking/`; the booking flow is a separate page, not an inline homepage form. It collects contact details, date and time, venue, event type, requested services, guest count, theme and budget, deposit and balance amounts, optional payment-proof image, and consent to the terms. When `NEXT_PUBLIC_APPS_SCRIPT_URL` is configured, submissions are stored as rows in the Google Sheet through the Apps Script web app in `apps-script/Code.gs`. The website calendar reads confirmed dates from that same sheet and immediately marks the newly booked date as full. The script rejects a competing booking for the same date. New columns are appended automatically when the script next accesses an existing bookings sheet.
+The homepage's **Book Event** and **Pick your date** buttons open the five-step event-pass wizard at `/booking/`; the booking flow is a separate page, not an inline homepage form. It collects contact details, date and time, venue, event type, requested services, guest count, theme and budget, deposit and balance amounts, optional payment-proof image, and consent to the terms. When `NEXT_PUBLIC_APPS_SCRIPT_URL` is configured, submissions are stored as rows in the Google Sheet through the Apps Script web app in `apps-script/Code.gs`. The calendar counts confirmed bookings for each date: zero or one booking shows as available, two or three show as nearly full, and four show as full (“Ditempah”). The script allows up to four confirmed bookings on a date and rejects the next booking. New columns are appended automatically when the script next accesses an existing bookings sheet.
 
 Without that URL, bookings are disabled and are not redirected to WhatsApp. In local development, **Isi contoh (demo)** only fills the browser form; it does not submit or attach a payment image.
 
@@ -42,7 +42,7 @@ The source form's payment instructions say full payment is due one day before th
 
 ## GitHub Pages deployment
 
-The `main` branch deploys through `.github/workflows/deploy.yml` to `https://raimi-akasyah.github.io/spweb/`. The workflow exports a static site and publishes the `out/` folder. Optionally set `NEXT_PUBLIC_WA_NUMBER` as a repository Actions variable for WhatsApp links.
+The `main` branch deploys through `.github/workflows/deploy.yml` to `https://senangplanners.my`. In **Settings → Pages**, set the build and deployment source to **GitHub Actions**; deploying from a branch runs Jekyll on the README instead of publishing the Next.js site. The workflow exports a static site and publishes the `out/` folder. Optionally set `NEXT_PUBLIC_WA_NUMBER` as a repository Actions variable for WhatsApp links.
 
 ## Before launch
 

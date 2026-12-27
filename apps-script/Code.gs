@@ -26,6 +26,8 @@ const HEADERS = [
 ];
 const MAX_PAYMENT_PROOF_BYTES = 10 * 1024 * 1024;
 const PAYMENT_PROOF_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+const NEARLY_FULL_BOOKING_COUNT = 2;
+const MAX_BOOKINGS_PER_DATE = 4;
 const BOOKINGS_SPREADSHEET_ID = "1fBxefY_vrzAwi8JYqa_kwp3-PjppFrwJUe87PmElYVw";
 
 function setup() {
@@ -53,7 +55,7 @@ function doGet(event) {
       throw new Error("Provide month in YYYY-MM format.");
     }
 
-    const cacheKey = `availability:${month}`;
+    const cacheKey = `availability:v2:${month}`;
     let cache = null;
     try {
       cache = CacheService.getScriptCache();
@@ -71,17 +73,7 @@ function doGet(event) {
     }
 
     const sheet = getBookingsSheet_();
-    const lastRow = sheet.getLastRow();
-    const rows = lastRow < 2
-      ? []
-      : sheet.getRange(2, 5, lastRow - 1, 6).getValues();
-    const entries = rows.flatMap((row) => {
-      const eventDate = normalizeDate_(row[0]);
-      if (!eventDate || !eventDate.startsWith(month + "-") || row[5] !== "confirmed") {
-        return [];
-      }
-      return [{ date: eventDate, status: "penuh" }];
-    });
+    const entries = getAvailabilityEntries_(sheet, month);
 
     if (cache) {
       try {
@@ -114,14 +106,14 @@ function doPost(event) {
       const rows = lastRow < 2
         ? []
         : sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
-      const occupied = rows.some((row) =>
-        normalizeDate_(row[4]) === booking.eventDate && row[9] === "confirmed",
-      );
-      if (occupied) {
+      const bookingCount = rows.reduce((count, row) =>
+        count + (normalizeDate_(row[4]) === booking.eventDate && row[9] === "confirmed" ? 1 : 0),
+      0);
+      if (!hasBookingCapacity_(bookingCount)) {
         return bookingResult_(requestId, {
           ok: false,
           code: "date-taken",
-          message: "Maaf, tarikh ini baru sahaja ditempah. Pilih tarikh lain.",
+          message: "Maaf, kuota tempahan untuk tarikh ini telah penuh. Pilih tarikh lain.",
         });
       }
 
@@ -162,7 +154,7 @@ function doPost(event) {
       }
 
       try {
-        cacheConfirmedBooking_(booking.eventDate);
+        cacheConfirmedBooking_(booking.eventDate, sheet);
       } catch (cacheError) {
         console.error(cacheError);
       }
@@ -186,17 +178,43 @@ function doPost(event) {
   }
 }
 
-function cacheConfirmedBooking_(eventDate) {
+function getAvailabilityEntries_(sheet, month) {
+  const lastRow = sheet.getLastRow();
+  const rows = lastRow < 2
+    ? []
+    : sheet.getRange(2, 5, lastRow - 1, 6).getValues();
+  const bookingCounts = new Map();
+
+  rows.forEach((row) => {
+    const eventDate = normalizeDate_(row[0]);
+    if (!eventDate || !eventDate.startsWith(month + "-") || row[5] !== "confirmed") return;
+    bookingCounts.set(eventDate, (bookingCounts.get(eventDate) || 0) + 1);
+  });
+
+  return Array.from(bookingCounts, ([date, count]) => ({
+    date: date,
+    status: availabilityStatusForBookingCount_(count),
+  })).sort((a, b) => a.date.localeCompare(b.date));
+}
+
+function availabilityStatusForBookingCount_(count) {
+  if (count >= MAX_BOOKINGS_PER_DATE) return "penuh";
+  if (count >= NEARLY_FULL_BOOKING_COUNT) return "hampir-penuh";
+  return "kosong";
+}
+
+function hasBookingCapacity_(confirmedBookingCount) {
+  return confirmedBookingCount < MAX_BOOKINGS_PER_DATE;
+}
+
+function cacheConfirmedBooking_(eventDate, sheet) {
   const month = eventDate.slice(0, 7);
   const cache = CacheService.getScriptCache();
-  const cacheKey = `availability:${month}`;
+  const cacheKey = `availability:v2:${month}`;
   const cachedEntries = cache.get(cacheKey);
   if (!cachedEntries) return;
 
-  const entries = JSON.parse(cachedEntries);
-  if (!entries.some((entry) => entry.date === eventDate)) {
-    entries.push({ date: eventDate, status: "penuh" });
-  }
+  const entries = getAvailabilityEntries_(sheet, month);
   cache.put(cacheKey, JSON.stringify(entries), 300);
 }
 
