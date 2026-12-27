@@ -47,7 +47,7 @@ export function VideoCarousel({
   return (
     <div className={`video-carousel ${className}`} aria-label={bm ? "Karusel video" : "Video carousel"}>
       <button className="video-carousel__side video-carousel__side--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
-        <video src={publicAssetPath(videos[previousIndex].src)} muted autoPlay loop playsInline preload="metadata" aria-hidden="true" />
+        <video src={publicAssetPath(videos[previousIndex].src)} muted preload="metadata" playsInline aria-hidden="true" />
       </button>
       <div className="video-carousel__active">
         <video
@@ -63,7 +63,7 @@ export function VideoCarousel({
         />
       </div>
       <button className="video-carousel__side video-carousel__side--right" type="button" onClick={showNext} aria-label={bm ? "Video seterusnya" : "Next video"}>
-        <video src={publicAssetPath(videos[nextIndex].src)} muted autoPlay loop playsInline preload="metadata" aria-hidden="true" />
+        <video src={publicAssetPath(videos[nextIndex].src)} muted preload="metadata" playsInline aria-hidden="true" />
       </button>
       <button className="video-carousel__arrow video-carousel__arrow--left" type="button" onClick={showPrevious} aria-label={bm ? "Video sebelumnya" : "Previous video"}>
         <ArrowLeft aria-hidden="true" />
