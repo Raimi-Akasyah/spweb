@@ -42,6 +42,8 @@ function shiftMonth(month: string, delta: number) {
 }
 
 function DateSection() {
+  const { language } = useLanguage();
+  const bm = language === "bm";
   const [month, setMonth] = useState(currentMonth);
   const [dates, setDates] = useState<AvailabilityDate[]>(availabilityFallback);
   const [loadedMonth, setLoadedMonth] = useState<string | null>(null);
@@ -167,12 +169,32 @@ function DateSection() {
       <div className="w">
         <div className="tr">
           <div>
-            <h2 className="rv">Pilih tarikh. <span className="ser mk">Jom raikan.</span></h2>
-            <p className="rv">Klik tarikh idaman kau kat kalendar ni untuk semak slot kosong, pilih vibe, dan terus lock tarikh tanpa borang panjang.</p>
+            <h2 className="rv">{bm ? "Ada Majlis? " : "Planning an Occasion? "}<span className="ser mk">{bm ? "Jom Kita Rancang!" : "Let’s Plan It Together!"}</span></h2>
+            <p className="rv">{bm
+              ? "Setiap majlis ada cerita tersendiri. Sama ada majlis perkahwinan, sambutan istimewa atau acara korporat, kami sedia membantu anda merancangnya. Pilih tarikh, isi butiran dan mari cipta kenangan bersama!"
+              : "Every occasion has its own story. Whether you are planning a wedding, a special celebration or a corporate event, our team is ready to help. Choose a date, provide the details and create lasting memories together."}</p>
             <div className="sg rv">
-              <div><i>1</i>Pilih tarikh</div>
-              <div><i>2</i>Kongsi vibe</div>
-              <div><i>3</i>Confirm &amp; lock</div>
+              <div>
+                <i>1</i>
+                <strong>{bm ? "Pilih Tarikh" : "Choose Your Date"}</strong>
+                <span>{bm
+                  ? "Cari tarikh pilihan anda dan semak ketersediaan slot untuk majlis anda."
+                  : "Select your preferred date and check available slots for your occasion."}</span>
+              </div>
+              <div>
+                <i>2</i>
+                <strong>{bm ? "Isi Detail" : "Provide the Details"}</strong>
+                <span>{bm
+                  ? "Lengkapkan maklumat majlis anda seperti jenis acara, konsep, tema dan keperluan yang diinginkan."
+                  : "Complete your event information, including the event type, concept, theme and preferred requirements."}</span>
+              </div>
+              <div>
+                <i>3</i>
+                <strong>{bm ? "Sahkan Tempahan" : "Confirm Your Booking"}</strong>
+                <span>{bm
+                  ? "Semak butiran tempahan anda dan sahkan tarikh untuk memulakan perjalanan perancangan majlis anda."
+                  : "Review your booking details and confirm the date to begin planning your occasion."}</span>
+              </div>
             </div>
           </div>
           <div className="cal rv">
