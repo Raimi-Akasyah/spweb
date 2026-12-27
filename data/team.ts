@@ -14,8 +14,8 @@ export const team = [
   {
     role: "Event Coordinator",
     roleEn: "Event Coordinator",
-    description: "Memantau pasukan, vendor dan perjalanan majlis.",
-    descriptionEn: "Oversees the team, vendors and event programme.",
+    description: "Memantau dan mengatur pasukan, vendor serta perjalanan majlis.",
+    descriptionEn: "Coordinates the team, vendors and event programme.",
   },
   {
     role: "Floor Manager",
