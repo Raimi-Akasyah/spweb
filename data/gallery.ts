@@ -298,7 +298,7 @@ const verifiedEventDetails: Record<string, Pick<GalleryEvent, "eventTypeMs" | "e
   "https://www.instagram.com/senangplanners.my/p/De5qbBSmZzx/": {
     eventTypeMs: "Majlis persandingan",
     eventTypeEn: "Wedding reception",
-    scopeMs: "Pengacara Qayyum · Wedding Coordinator · Sistem PA & Audioman",
+    scopeMs: "Pengacara Qayyum · Wedding Coordinator · PA Sistem & Audioman",
     scopeEn: "Emcee Qayyum · Wedding Coordinator · PA system & audio technician",
   },
   "https://www.instagram.com/senangplanners.my/p/DeouYqHGbmk/": {
@@ -310,7 +310,7 @@ const verifiedEventDetails: Record<string, Pick<GalleryEvent, "eventTypeMs" | "e
   "https://www.instagram.com/senangplanners.my/p/DeWsNF8GtQc/": {
     eventTypeMs: "Majlis persandingan",
     eventTypeEn: "Wedding reception",
-    scopeMs: "Pengacara majlis · Wedding Coordinator · Sistem PA & Audioman",
+    scopeMs: "Pengacara majlis · Wedding Coordinator · PA Sistem & Audioman",
     scopeEn: "Emcee · Wedding Coordinator · PA system & audio technician",
   },
   "https://www.instagram.com/senangplanners.my/p/DeT3vrzGknn/": {

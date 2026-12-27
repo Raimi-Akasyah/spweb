@@ -2,7 +2,7 @@ export const site = {
   name: "SenangPlanner",
   region: "Seluruh Malaysia",
   descriptor: "Event Coordinator | Event Planner | Emcee | PA System",
-  descriptorMs: "Pengurusan Acara | Perancang Acara | Pengacara | Sistem PA",
+  descriptorMs: "Pengurusan Acara | Perancang Acara | Pengacara | PA Sistem",
   descriptorEn: "Event Management | Event Planning | Emcee | PA System",
   instagramUrl: "https://www.instagram.com/senangplanners.my",
   tiktokUrl: "https://www.tiktok.com/@senangplanners.my",

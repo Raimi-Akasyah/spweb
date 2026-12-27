@@ -28,11 +28,11 @@ export const services = [
   },
   {
     number: "04",
-    title: "Sistem PA & Audioman",
+    title: "PA Sistem & Audioman",
     titleEn: "PA System & Audio Technician",
-    description: "Sistem bunyi bersama audioman, atau khidmat audioman untuk lokasi yang sudah menyediakan sistem PA.",
+    description: "Sistem bunyi bersama audioman, atau khidmat audioman untuk lokasi yang sudah menyediakan PA sistem.",
     descriptionEn: "Sound system with an audio technician, or an audio technician for venues that already provide a PA system.",
-    message: "Hi SenangPlanner, saya ingin bertanya tentang Sistem PA & Audioman.",
+    message: "Hi SenangPlanner, saya ingin bertanya tentang PA Sistem & Audioman.",
     messageEn: "Hi Senang Planners, I would like to ask about the PA system and audio technician service.",
   },
   {

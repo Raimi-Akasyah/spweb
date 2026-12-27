@@ -11,7 +11,7 @@ export const packages = [
     guestRangeEn: "For akad nikah and reception, up to 8 hours",
     inclusion: "Raikan hari bahagia bersama keluarga sementara pasukan kami menyelaras perjalanan majlis nikah dan sanding.",
     inclusionEn: "Celebrate with your family while our team coordinates the flow of your akad nikah and reception.",
-    features: ["Emcee", "Wedding Coordinator", "Floor Manager", "Kru", "Bride Assistant", "Sistem PA + Audioman"],
+    features: ["Emcee", "Wedding Coordinator", "Floor Manager", "Kru", "Bride Assistant", "PA Sistem + Audioman"],
     featuresEn: ["Emcee", "Wedding Coordinator", "Floor Manager", "Event crew", "Bride Assistant", "PA system + audio technician"],
     benefits: [
       "Atur cara majlis disusun mengikut kehendak anda dengan nasihat daripada pakar kami.",
