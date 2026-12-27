@@ -254,7 +254,7 @@ export function Hero() {
             <h1 className="hx">{bm ? "Kami datang," : "We come,"}<br /><span>{bm ? "anda senang." : "you relax."}</span></h1>
             <p className="l">{bm
               ? "Dari majlis perkahwinan hingga acara korporat dan pelancaran produk, kami menyediakan pasukan profesional untuk memastikan majlis anda berjalan lancar, teratur dan penuh impak dari awal hingga akhir."
-              : "From corporate events and product launches to weddings, we organise the run of show, align the team and manage the event from start to finish."}</p>
+              : "From weddings to corporate events and product launches, we provide a professional team to ensure your occasion runs smoothly, remains well-organised and leaves a lasting impact, from start to finish."}</p>
             <div className="acts">
               <Link className="btn bk" href="/booking">
                 {bm ? "Tempah Tarikh" : "Book Your Date"} <ArrowUpRight className="i" aria-hidden="true" />
