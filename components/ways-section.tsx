@@ -48,11 +48,6 @@ export function WaysSection() {
                     {bm ? "Tanya Perkhidmatan Ini" : "Ask About This Service"} <ArrowUpRight className="i" aria-hidden="true" />
                   </WhatsAppButton>
                 </div>
-                <div className="service-stamp" aria-hidden="true">
-                  <span>Senang Planners · {service.number}</span>
-                  <strong>{service.number}</strong>
-                  <span>{serviceLabels[index]}</span>
-                </div>
               </article>
             ))}
           </div>
