@@ -1,6 +1,6 @@
 export const closing = {
   label: "Ready when you are",
-  title: "Kami wujudkan majlis impian anda.",
+  title: "Kami wujudkan majlis impian anda",
   description:
     "Ceritakan tarikh dan idea anda. Pasukan SenangPlanners akan balas di WhatsApp dengan cadangan dan anggaran harga, tanpa komitmen.",
   message: "Hi SenangPlanners, saya nak wujudkan majlis impian saya.",

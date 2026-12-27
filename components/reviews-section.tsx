@@ -14,7 +14,7 @@ export function ReviewsSection() {
   return (
     <section id="kata" style={{ paddingTop: 0 }}>
       <div className="w">
-        <h2 className="rv">Apa kata <span className="ser mk">pasangan kami.</span></h2>
+        <h2 className="rv">Apa kata <span className="ser mk">pasangan kami</span></h2>
         <div className="cr">
           <div>
             <div aria-live="polite">

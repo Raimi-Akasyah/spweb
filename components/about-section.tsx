@@ -7,13 +7,13 @@ export function AboutSection() {
       <div className="w">
         <div className="about-heading">
           <div className="pill">Kenali Senang Planners</div>
-          <h2>Kami datang, <span className="ser mk">anda senang.</span></h2>
+          <h2>Kami datang, <span className="ser mk">anda senang</span></h2>
           <p>{about.intro}</p>
         </div>
         <div className="about-values">
           <article className="about-value">
             <span className="ey">Visi</span>
-            <h3>Satu pusat untuk majlis anda.</h3>
+            <h3>Satu pusat untuk majlis anda</h3>
             <p>{about.vision}</p>
           </article>
           <article className="about-value about-value--mission">

@@ -14,7 +14,7 @@ export function PackagesSection() {
       <header className="ph package-page" id="pakej">
         <div className="w">
           <div className="pill">{bm ? "Pakej Perkahwinan" : "Wedding Package"}</div>
-          <h1>Senang <span className="ser mk">Wedding Package.</span></h1>
+          <h1>Senang <span className="ser mk">Wedding Package</span></h1>
           <p className="sub">{bm
             ? "Untuk nikah dan sanding pada hari yang sama. Semua harga pakej dan pilihan servis diberi melalui WhatsApp."
             : "For akad nikah and reception on the same day. All package and service prices are provided through WhatsApp."}</p>

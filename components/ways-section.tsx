@@ -11,14 +11,14 @@ export function WaysSection() {
   const bm = language === "bm";
   const pageCards = bm
     ? [
-        { className: "h1", label: "01 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama.", link: "/packages", action: "Lihat Pakej" },
-        { className: "h2", label: "02 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Kami" },
-        { className: "h3", label: "03 · Pengalaman Sebenar", title: "Portfolio Acara", description: "Lihat nama acara, jenis acara dan skop tugas yang dijalankan pasukan kami.", link: "/gallery", action: "Lihat Portfolio" },
+        { className: "h2", label: "01 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Kami" },
+        { className: "h3", label: "02 · Pengalaman Sebenar", title: "Portfolio Acara", description: "Lihat nama acara, jenis acara dan skop tugas yang dijalankan pasukan kami.", link: "/gallery", action: "Lihat Portfolio" },
+        { className: "h1", label: "03 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama.", link: "/packages", action: "Lihat Pakej" },
       ]
     : [
-        { className: "h1", label: "01 · Dedicated Package", title: "Senang Wedding Package", description: "A dedicated package for akad nikah and reception on the same day.", link: "/packages", action: "View Package" },
-        { className: "h2", label: "02 · About Us", title: "Vision, Mission & Crew", description: "Meet our direction and the crew roles that keep every event running smoothly.", link: "/vibe-check", action: "Meet the Team" },
-        { className: "h3", label: "03 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
+        { className: "h2", label: "01 · About Us", title: "Vision, Mission & Crew", description: "Meet our direction and the crew roles that keep every event running smoothly.", link: "/vibe-check", action: "Meet the Team" },
+        { className: "h3", label: "02 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
+        { className: "h1", label: "03 · Dedicated Package", title: "Senang Wedding Package", description: "A dedicated package for akad nikah and reception on the same day.", link: "/packages", action: "View Package" },
       ];
   const serviceLabels = bm
     ? ["Perancang Acara", "Koordinasi", "Pengacara", "Audio"]
@@ -28,7 +28,7 @@ export function WaysSection() {
     <>
       <section className="svc" id="servis">
         <div className="w">
-          <h2 className="rv">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami." : "Services."}</span></h2>
+          <h2 className="rv">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami" : "Services"}</span></h2>
           <div className="stk">
             {services.map((service, index) => {
               return (
@@ -62,7 +62,7 @@ export function WaysSection() {
       </section>
       <section className="ways-explore">
         <div className="w">
-          <h2 className="rv">{bm ? "Teroka " : "Explore "}<span className="ser mk">{bm ? "lebih lanjut." : "more."}</span></h2>
+          <h2 className="rv">{bm ? "Kenali " : "Meet "}<span className="ser mk">{bm ? "Senang Planners" : "Senang Planners"}</span></h2>
           <div className="hub">
             {pageCards.map((card) => (
               <article className={`hc ${card.className}`} key={card.link}>

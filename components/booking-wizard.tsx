@@ -738,7 +738,7 @@ export function BookingWizard() {
       <div className="booking-page__wrap">
         <section className="booking-page__intro">
           <p className="booking-page__eyebrow">SENANGPLANNER · EVENT PASS</p>
-          <h1>Tempah Majlis dengan Senang.</h1>
+          <h1>Tempah Majlis dengan Senang</h1>
           <p className="booking-page__lead">
             Pilih tarikh, lengkapkan butiran dan sahkan bayaran. Satu borang, lima langkah, siap.
           </p>
@@ -748,7 +748,7 @@ export function BookingWizard() {
           <section className="booking-success" role="status">
             <div className="booking-success__card">
               <p className="booking-page__eyebrow">TEMPAHAN DISAHKAN</p>
-              <h2>Pass anda <em>dah sedia.</em></h2>
+              <h2>Pass anda <em>dah sedia</em></h2>
               <p>{bookingMessage}</p>
               <p className="booking-success__code">{ticketCode}</p>
               <button className="booking-wizard__button" type="button" onClick={resetBooking}>
@@ -1081,7 +1081,7 @@ export function BookingWizard() {
                   <h2>
                     {selectedDate
                       ? <>{new Date(`${selectedDate}T12:00:00`).getDate()} {monthNames[new Date(`${selectedDate}T12:00:00`).getMonth()]} <em>{new Date(`${selectedDate}T12:00:00`).getFullYear()}</em></>
-                      : <>Pilih tarikh <em>dulu.</em></>}
+                      : <>Pilih tarikh <em>dulu</em></>}
                   </h2>
                   <p>{ticketDetails.name ? `Pass untuk ${ticketDetails.name}` : "One day, your big story"}</p>
                 </div>
