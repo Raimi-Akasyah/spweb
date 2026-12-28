@@ -270,7 +270,6 @@ export function BookingWizard() {
 
   useEffect(() => {
     const handleBookingMessage = (event: MessageEvent<BookingMessage>) => {
-      if (event.source !== frameRef.current?.contentWindow) return;
       if (
         event.origin !== "https://script.google.com" &&
         !event.origin.endsWith(".googleusercontent.com")
@@ -312,13 +311,7 @@ export function BookingWizard() {
 
       setBookingError("");
       setBookingMessage(result.message);
-      if (result.eventDate) {
-        setDates((current) => [
-          ...current.filter((entry) => entry.date !== result.eventDate),
-          { date: result.eventDate as string, status: "penuh" },
-        ]);
-        void refreshAvailability();
-      }
+      if (result.eventDate) void refreshAvailability();
     };
 
     window.addEventListener("message", handleBookingMessage);

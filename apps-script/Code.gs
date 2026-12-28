@@ -443,7 +443,7 @@ function bookingResult_(requestId, result) {
     result: result,
   }).replace(/</g, "\\u003c");
   const html = HtmlService.createHtmlOutput(
-    "<!doctype html><meta charset=\"utf-8\"><script>window.parent.postMessage(" +
+    "<!doctype html><meta charset=\"utf-8\"><script>window.top.postMessage(" +
       payload +
       ", \"*\");</script>",
   );
