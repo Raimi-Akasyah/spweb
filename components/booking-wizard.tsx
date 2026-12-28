@@ -132,7 +132,6 @@ export function BookingWizard() {
   const requestedDateRef = useRef<string | null>(null);
   const preparedSubmitRef = useRef(false);
   const timeoutRef = useRef<number | null>(null);
-  const submissionPollRef = useRef<number | null>(null);
   const bookingEndpoint =
     process.env.NEXT_PUBLIC_APPS_SCRIPT_URL ||
     "https://script.google.com/macros/s/AKfycbyFUVZOX9wv9NS9jUM9V91eMTSY9wKqg8BKFJLxSPoBZYMUa51IKP0jfu01GVw1PLQg/exec";
@@ -298,8 +297,6 @@ export function BookingWizard() {
       const result = data.result as BookingMessage["result"];
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
       timeoutRef.current = null;
-      if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
-      submissionPollRef.current = null;
       setSubmitting(false);
       preparedSubmitRef.current = false;
 
@@ -318,7 +315,6 @@ export function BookingWizard() {
     return () => {
       window.removeEventListener("message", handleBookingMessage);
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-      if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
     };
   }, [refreshAvailability]);
 
@@ -337,26 +333,6 @@ export function BookingWizard() {
     [dates, month],
   );
   const hasAvailability = loadedMonth === month;
-  useEffect(() => {
-    if (
-      !preparedSubmitRef.current ||
-      !selectedDate ||
-      statusByDate.get(selectedDate)?.status !== "penuh"
-    ) {
-      return;
-    }
-
-    preparedSubmitRef.current = false;
-    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
-    timeoutRef.current = null;
-    if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
-    submissionPollRef.current = null;
-    setSubmitting(false);
-    setBookingError("");
-    setBookingMessage(
-      "Tempahan telah disimpan dalam Google Sheets dan tarikh telah dikemas kini dalam kalendar laman web.",
-    );
-  }, [selectedDate, statusByDate]);
   useEffect(() => {
     const requestedDate = new URLSearchParams(window.location.search).get("date");
     if (!requestedDate || !/^\d{4}-\d{2}-\d{2}$/.test(requestedDate)) return;
@@ -627,18 +603,12 @@ export function BookingWizard() {
       if (requestIdInputRef.current) requestIdInputRef.current.value = window.crypto.randomUUID();
       requestIdRef.current = requestIdInputRef.current?.value ?? "";
       preparedSubmitRef.current = true;
-      if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
-      submissionPollRef.current = window.setInterval(() => {
-        void refreshAvailability();
-      }, 1000);
 
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
       timeoutRef.current = window.setTimeout(() => {
         preparedSubmitRef.current = false;
-        if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
-        submissionPollRef.current = null;
         setSubmitting(false);
-        setBookingError("Tempahan mengambil masa terlalu lama. Sila cuba lagi; jika terus berlaku, jangan tambah tempahan yang sama.");
+        setBookingError("Status tempahan belum dapat disahkan. Semak Google Sheets dahulu sebelum menghantar semula.");
       }, 30000);
 
       form.submit();
@@ -693,8 +663,6 @@ export function BookingWizard() {
 
   function resetBooking() {
     formRef.current?.reset();
-    if (submissionPollRef.current !== null) window.clearInterval(submissionPollRef.current);
-    submissionPollRef.current = null;
     setBookingMessage("");
     setBookingError("");
     setSelectedDate("");
