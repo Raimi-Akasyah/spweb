@@ -28,7 +28,7 @@ const MAX_PAYMENT_PROOF_BYTES = 10 * 1024 * 1024;
 const PAYMENT_PROOF_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const NEARLY_FULL_BOOKING_COUNT = 2;
 const MAX_BOOKINGS_PER_DATE = 4;
-const BOOKINGS_SPREADSHEET_ID = "1fBxefY_vrzAwi8JYqa_kwp3-PjppFrwJUe87PmElYVw";
+const BOOKINGS_SPREADSHEET_ID = "1-cVshAZ48mNrodKpNlSmI2iVPRpqAAKfInBhr6KyzJ4";
 
 function setup() {
   const spreadsheet = SpreadsheetApp.openById(BOOKINGS_SPREADSHEET_ID);

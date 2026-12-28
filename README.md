@@ -27,7 +27,7 @@ The homepage's **Book Event** and **Pick your date** buttons open the five-step 
 
 Without that URL, bookings are disabled and are not redirected to WhatsApp. In local development, **Isi contoh (demo)** only fills the browser form; it does not submit or attach a payment image.
 
-The booking backend targets spreadsheet `1fBxefY_vrzAwi8JYqa_kwp3-PjppFrwJUe87PmElYVw`. The Apps Script project URL in a browser is an editor link, not the web-app endpoint needed by the site.
+The booking backend targets spreadsheet `1-cVshAZ48mNrodKpNlSmI2iVPRpqAAKfInBhr6KyzJ4`. The Apps Script project URL in a browser is an editor link, not the web-app endpoint needed by the site.
 
 1. The Apps Script project's `Code.gs` is synchronized with `apps-script/Code.gs` and exposes `setup()`, `doGet()` and `doPost()`.
 2. Run `setup()` once from the editor and approve the requested Sheets and Drive access. This creates the `Bookings` tab and a private Drive folder for optional payment-proof images. No Google Calendar connection is used.
