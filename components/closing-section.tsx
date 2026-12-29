@@ -12,9 +12,10 @@ const feedbackVideos: CarouselVideo[] = [
   { src: "/videos/feedback-04.mp4", fallbackSrc: "/images/event-syafiq-izzaty-02.jpg", labelMs: "Maklum balas pelanggan 4", labelEn: "Customer feedback 4" },
 ];
 
-export function ClosingSection() {
+export function ClosingSection({ pageHeading = false }: { pageHeading?: boolean }) {
   const { language } = useLanguage();
   const bm = language === "bm";
+  const ContactHeading = pageHeading ? "h1" : "h2";
   const message = bm
     ? "Hi Senang Planners! Saya sedang merancang acara dan ingin mendapatkan sebut harga.\n\nJenis acara:\nTarikh:\nLokasi:\nAnggaran tetamu:"
     : "Hi Senang Planners! I am planning an event and would like a quotation.\n\nEvent type:\nDate:\nVenue:\nEstimated guests:";
@@ -24,7 +25,7 @@ export function ClosingSection() {
       <div className="w">
         <div className="cg2 cta__grid">
           <div>
-            <h2 className="rv">{bm ? "Mereka Dah Senang, " : "They're Sorted, "}<span className="ser">{bm ? "Anda Bila?" : "When's Yours?"}</span></h2>
+            <ContactHeading className="rv cta-heading">{bm ? "Mereka Dah Senang, " : "They're Sorted, "}<span className="ser">{bm ? "Anda Bila?" : "When's Yours?"}</span></ContactHeading>
             <p>{bm
               ? "Dengarkan sendiri pengalaman mereka bersama kami. Jom rancang majlis anda pula!"
               : "Hear their experience with us in their own words. Let's plan your event next!"}</p>

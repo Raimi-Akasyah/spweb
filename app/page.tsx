@@ -6,8 +6,29 @@ import { SiteHeader } from "@/components/site-header";
 import { WaysSection } from "@/components/ways-section";
 
 export default function Home() {
+  const localBusiness = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: "Senang Planners",
+    url: "https://senangplanners.my/",
+    logo: "https://senangplanners.my/images/senangplanner-logo.png",
+    telephone: "+60148237646",
+    areaServed: ["Kuala Lumpur", "Selangor", "Negeri Sembilan", "Malaysia"],
+    sameAs: [
+      "https://www.instagram.com/senangplanners.my",
+      "https://www.tiktok.com/@senangplanners.my",
+      "https://linktr.ee/Senangplanners.my",
+    ],
+  };
+
   return (
     <div className="stitch-site stitch-home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(localBusiness).replace(/</g, "\\u003c"),
+        }}
+      />
       <SiteHeader />
       <main id="top">
         <Hero />

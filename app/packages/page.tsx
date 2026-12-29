@@ -4,8 +4,9 @@ import { PackagesSection } from "@/components/packages-section";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Pakej & Vibe · Senang Planners",
-  description: "Teroka pakej majlis, add-on dan jawapan kepada soalan lazim.",
+  title: "Pakej Perkahwinan | Senang Planners",
+  description: "Pakej untuk majlis nikah dan sanding pada hari yang sama. Hubungi kami untuk butiran harga dan servis.",
+  alternates: { canonical: "/packages/" },
 };
 
 export default function PackagesPage() {

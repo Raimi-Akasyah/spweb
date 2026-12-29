@@ -33,8 +33,8 @@ export function Footer() {
             <b><a href={site.linktreeUrl} target="_blank" rel="noopener noreferrer">Senang Planners · Linktree</a></b>
           </div>
         </div>
-        <div className="wm" aria-hidden="true">
-          <Image src={publicAssetPath("/images/senangplanner-logo.png")} alt="" width={372} height={219} unoptimized />
+        <div className="wm">
+          <Image src={publicAssetPath("/images/senangplanner-logo.png")} alt="Logo Senang Planners" width={372} height={219} unoptimized />
         </div>
         <div className="cp">
           {bm ? site.descriptorMs : site.descriptorEn} · {site.region} · © {new Date().getFullYear()} Senang Planners. {bm ? "Hak cipta terpelihara." : "All rights reserved."}{" "}

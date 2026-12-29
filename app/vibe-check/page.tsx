@@ -5,8 +5,9 @@ import { TeamSection } from "@/components/team-section";
 import { VisionSection } from "@/components/vision-section";
 
 export const metadata: Metadata = {
-  title: "Tentang Kami · Senang Planners",
-  description: "Kenali visi, misi dan pasukan Senang Planners.",
+  title: "Tentang Kami | Senang Planners",
+  description: "Kenali visi, misi dan pasukan acara Senang Planners yang menyelaras majlis dari persediaan hingga tamat.",
+  alternates: { canonical: "/vibe-check/" },
 };
 
 export default function VibeCheckPage() {

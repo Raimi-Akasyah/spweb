@@ -4,8 +4,9 @@ import { Footer } from "@/components/footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Hubungi Kami · Senang Planners",
-  description: "Bincangkan acara anda bersama Senang Planners melalui WhatsApp.",
+  title: "Hubungi Senang Planners | Sebut Harga Acara",
+  description: "Hubungi Senang Planners melalui WhatsApp untuk berbincang tentang acara dan mendapatkan sebut harga.",
+  alternates: { canonical: "/contact/" },
 };
 
 export default function ContactPage() {
@@ -13,7 +14,7 @@ export default function ContactPage() {
     <div className="stitch-site stitch-subpage">
       <SiteHeader />
       <main id="top">
-        <ClosingSection />
+        <ClosingSection pageHeading />
       </main>
       <Footer />
     </div>

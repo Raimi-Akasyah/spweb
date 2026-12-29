@@ -12,7 +12,7 @@ export function VisionSection() {
   return (
     <section className="vsec" id="tentang">
       <div className="w">
-        <p className="ey about-eyebrow">{bm ? "Tentang Kami · Visi & Misi" : "About Us · Vision & Mission"}</p>
+        <h1 className="ey about-eyebrow">{bm ? "Tentang Kami · Visi & Misi" : "About Us · Vision & Mission"}</h1>
         <div className="vm">
           <div>
             <h2>{bm ? "Visi" : "Vision"}</h2>

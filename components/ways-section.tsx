@@ -6,9 +6,10 @@ import { services } from "@/data/services";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { useLanguage } from "@/components/language-provider";
 
-export function WaysSection() {
+export function WaysSection({ pageHeading = false }: { pageHeading?: boolean }) {
   const { language } = useLanguage();
   const bm = language === "bm";
+  const ServiceHeading = pageHeading ? "h1" : "h2";
   const pageCards = bm
     ? [
         { className: "h2", label: "Tentang Kami", title: "Di Sebalik Senang Planners", description: "Kenali siapa kami, aspirasi kami dan pasukan profesional yang komited dalam merealisasikan setiap majlis anda.", link: "/vibe-check", action: "Kenali Kami" },
@@ -28,7 +29,7 @@ export function WaysSection() {
     <>
       <section className="svc" id="servis">
         <div className="w">
-          <h2 className="rv">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami" : "Services"}</span></h2>
+          <ServiceHeading className="rv service-section-heading">{bm ? "Servis " : "Our "}<span className="ser">{bm ? "Kami" : "Services"}</span></ServiceHeading>
           <div className="stk">
             {services.map((service, index) => {
               return (

@@ -4,8 +4,9 @@ import { SiteHeader } from "@/components/site-header";
 import { WaysSection } from "@/components/ways-section";
 
 export const metadata: Metadata = {
-  title: "Servis Kami · Senang Planners",
-  description: "Pengurusan dan koordinasi acara, pengacara, floor manager, kru, PA system dan sewaan intercom.",
+  title: "Servis Pengurusan Acara | Senang Planners",
+  description: "Perancang acara, koordinasi majlis, pengacara, sistem PA dan audioman untuk acara anda.",
+  alternates: { canonical: "/services/" },
 };
 
 export default function ServicesPage() {
@@ -13,7 +14,7 @@ export default function ServicesPage() {
     <div className="stitch-site stitch-subpage">
       <SiteHeader />
       <main id="top">
-        <WaysSection />
+        <WaysSection pageHeading />
       </main>
       <Footer />
     </div>

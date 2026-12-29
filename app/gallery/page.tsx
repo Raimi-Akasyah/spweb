@@ -4,8 +4,9 @@ import { GallerySection } from "@/components/gallery-section";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Portfolio Acara · Senang Planners",
-  description: "Lihat acara yang pernah dikendalikan oleh Senang Planners.",
+  title: "Portfolio Majlis | Senang Planners",
+  description: "Lihat foto majlis sebenar dan skop perkhidmatan yang dikendalikan oleh pasukan Senang Planners.",
+  alternates: { canonical: "/gallery/" },
 };
 
 export default function GalleryPage() {
