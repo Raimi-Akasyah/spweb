@@ -6,6 +6,13 @@ import { SiteHeader } from "@/components/site-header";
 import { WaysSection } from "@/components/ways-section";
 
 export default function Home() {
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Senang Planners",
+    url: "https://senangplanners.my/",
+  };
+
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -23,6 +30,12 @@ export default function Home() {
 
   return (
     <div className="stitch-site stitch-home">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(website).replace(/</g, "\\u003c"),
+        }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
