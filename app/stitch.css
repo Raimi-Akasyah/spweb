@@ -479,3 +479,7 @@ svg.i { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-
   .language-switch { min-height: 32px; }
   .language-switch button { min-width: 28px; }
 }
+@media (max-width: 700px) {
+  .nav-links { flex-wrap: nowrap; justify-content: space-between; gap: 0 4px; }
+  .nav-links a { font-size: min(.9rem, calc((100vw - 64px) / 29)); }
+}

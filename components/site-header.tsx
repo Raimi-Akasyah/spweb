@@ -22,8 +22,8 @@ export function SiteHeader() {
         { label: "Home", href: "/#top" },
         { label: "Services", href: "/services" },
         { label: "Portfolio", href: "/gallery" },
-        { label: "Get to Know Us", href: "/vibe-check" },
-        { label: "Check Availability", href: "/#tarikh" },
+        { label: "About Us", href: "/vibe-check" },
+        { label: "Check Dates", href: "/#tarikh" },
         { label: "Contact Us", href: "/contact" },
       ];
 
