@@ -3,7 +3,7 @@ export const services = [
     number: "01",
     title: "Event Planner",
     titleEn: "Event Planner",
-    description: "Merancang keseluruhan majlis daripada pembangunan konsep dari idea hingga ke persediaan mengikut kehendak anda.",
+    description: "Merancang keseluruhan majlis daripada pembangunan konsep dan idea hingga ke persediaan mengikut kehendak anda.",
     descriptionEn: "We plan your whole event, from developing the concept out of an idea through to preparation, the way you want it.",
     message: "Hi Senang Planners, saya ingin bertanya tentang khidmat Event Planner.",
     messageEn: "Hi Senang Planners, I would like to ask about event planning services.",
