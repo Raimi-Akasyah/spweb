@@ -282,7 +282,7 @@ export function Hero() {
             <div className="pill">{bm ? "Pengurusan Acara & Majlis" : "Event & Celebration Management"}</div>
             <h1 className="hx">{bm ? "Kami datang," : "Leave everything to us"}<br /><span>{bm ? "anda senang" : "You enjoy the moment"}</span></h1>
             <p className="l">{bm
-              ? "Dari majlis perkahwinan hingga acara korporat dan pelancaran produk, kami menyediakan pasukan profesional untuk memastikan majlis anda berjalan lancar, teratur dan penuh impak dari awal hingga akhir."
+              ? "Perkhidmatan Event Planner, Wedding Coordinator, Emcee, Floor Manager, Event Crew dan PA System di Kuala Lumpur, Selangor dan seluruh Malaysia."
               : "From weddings to corporate events and product launches, we provide a professional team to ensure your occasion runs smoothly, remains well-organised and leaves a lasting impact, from start to finish."}</p>
             <div className="acts">
               <Link className="btn bk" href="/booking">
