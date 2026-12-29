@@ -10,10 +10,10 @@ export function TeamSection() {
   return (
     <section className="team-section">
       <div className="w">
-        <h2>{bm ? "Pasukan " : "Our "}<span className="ser mk">{bm ? "Acara Kami" : "Event Team"}</span></h2>
+        <h2>{bm ? "Pasukan " : "Our "}<span className="ser mk">{bm ? "Kami" : "Team"}</span></h2>
         <p className="team-intro">{bm
-          ? "Event Planner, Event Coordinator, pengacara, Floor Manager, kru dan audioman menyelaras acara anda dari persediaan hingga acara tamat."
-          : "Our event planners, coordinators, emcees, floor managers, crew and audio technicians coordinate your event from preparation through to completion."}</p>
+          ? "Satu pasukan, pelbagai kepakaran. Kami merealisasikan setiap majlis dengan sentuhan profesional, daripada perancangan hingga pelaksanaan."
+          : "One team, many skills. We bring every event to life with a professional touch, from planning to execution."}</p>
         <div className="tm">
           {team.map((member, index) => (
             <article className="mb" key={member.role}>

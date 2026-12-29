@@ -4,28 +4,30 @@ export const about = {
   introEn:
     "We provide a professional team to manage corporate events, family celebrations, launches and weddings from planning through to the final run of show.",
   vision:
-    "Menjadi rakan pengurusan acara yang dipercayai oleh organisasi, komuniti dan keluarga di Malaysia.",
+    "Menjadi jenama pengurusan acara pilihan di Malaysia dengan memiliki ruang acara sendiri serta menawarkan perkhidmatan lengkap daripada perancangan hingga pelaksanaan majlis.",
   visionEn:
-    "To become a trusted event management partner for organisations, communities and families in Malaysia.",
+    "To become the event management brand of choice in Malaysia, with our own event space and complete services from planning to execution.",
   mission: [
-    "Memahami tujuan setiap acara dan membantu pelanggan menyusun atur cara yang sesuai dengan tetamu, lokasi dan masa.",
-    "Menyelaraskan penganjur, vendor dan kru supaya setiap pihak tahu peranan mereka sebelum dan semasa acara.",
-    "Mengurus perjalanan acara di lokasi supaya pelanggan boleh memberi tumpuan kepada tetamu dan tujuan acara.",
+    "Menyediakan perkhidmatan pengurusan acara yang sistematik, kreatif dan profesional.",
+    "Menghimpunkan dan memperkasakan bakat tempatan di bawah jenama Senang Planners.",
+    "Memberikan pengalaman pengurusan majlis yang mudah, berkualiti dan bebas daripada kerisauan.",
   ],
   missionEn: [
-    "Understand the purpose of each event and help clients plan a programme suited to their guests, venue and available time.",
-    "Coordinate organisers, vendors and crew so everyone understands their role before and during the event.",
-    "Manage the on-site event so clients can focus on their guests and the reason for gathering.",
+    "Provide systematic, creative and professional event management services.",
+    "Bring together and empower local talent under the Senang Planners brand.",
+    "Deliver an event management experience that is easy, high quality and worry-free.",
   ],
   objectives: [
-    "Membahagiakan klien, terutama pengantin, keluarga dan vendor yang terlibat.",
-    "Melahirkan lebih ramai kru acara dan pengacara yang profesional.",
-    "Mengembangkan servis ke seluruh Malaysia.",
+    "Membahagiakan setiap pelanggan, khususnya pasangan pengantin dan keluarga, serta mewujudkan pengalaman positif bersama vendor yang terlibat.",
+    "Melahirkan lebih ramai tenaga profesional dalam industri acara, termasuk pengacara majlis dan kru acara.",
+    "Memperluas jangkauan perkhidmatan Senang Planners ke seluruh Malaysia.",
+    "Membina hubungan kerjasama yang berterusan bersama rakan strategik dalam industri acara.",
   ],
   objectivesEn: [
-    "Create a positive experience for clients, especially couples, families and the vendors involved.",
-    "Develop more professional event crew and emcees.",
-    "Expand our services throughout Malaysia.",
+    "Make every client happy, especially couples and families, and create a positive experience with the vendors involved.",
+    "Develop more professionals in the event industry, including emcees and event crew.",
+    "Expand the reach of Senang Planners services throughout Malaysia.",
+    "Build lasting partnerships with strategic partners in the event industry.",
   ],
   benefits: [
     "Atur cara majlis disusun khas mengikut kehendak anda.",

@@ -24,10 +24,10 @@ export function ClosingSection() {
       <div className="w">
         <div className="cg2 cta__grid">
           <div>
-            <h2 className="rv">{bm ? "Mereka sudah, " : "Ready to plan "}<span className="ser">{bm ? "anda bila?" : "your event?"}</span></h2>
+            <h2 className="rv">{bm ? "Mereka Dah Senang, " : "They're Sorted, "}<span className="ser">{bm ? "Anda Bila?" : "When's Yours?"}</span></h2>
             <p>{bm
-              ? "Dengar apa kata mereka dan jom bincang untuk majlis anda pula."
-              : "Share your event type, date, venue and estimated guest count. We will check team availability and prepare a quote based on your needs."}</p>
+              ? "Dengarkan sendiri pengalaman mereka bersama kami. Jom rancang majlis anda pula!"
+              : "Hear their experience with us in their own words. Let's plan your event next!"}</p>
             <WhatsAppButton className="btn bk" variant="dark" message={message}>
               {bm ? "Bincang di WhatsApp" : "Discuss on WhatsApp"} <ArrowUpRight className="i" aria-hidden="true" />
             </WhatsAppButton>

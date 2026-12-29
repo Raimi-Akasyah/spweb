@@ -176,31 +176,31 @@ function DateSection() {
       <div className="w">
         <div className="tr">
           <div>
-            <h2 className="rv">{bm ? "Ada Majlis? " : "Planning an Occasion? "}<span className="ser mk">{bm ? "Jom Kita Rancang!" : "Let’s Plan It Together!"}</span></h2>
+            <h2 className="rv">{bm ? "Tempahan Kini " : "Booking Is Now "}<span className="ser mk">{bm ? "Lebih Senang" : "Easier"}</span></h2>
             <p className="rv">{bm
-              ? "Setiap majlis ada cerita tersendiri. Sama ada majlis perkahwinan, sambutan istimewa atau acara korporat, kami sedia membantu anda merancangnya. Pilih tarikh, isi butiran dan kami datang anda senang."
-              : "Every occasion has its own story. Whether you are planning a wedding, a special celebration or a corporate event, our team is ready to help. Choose a date, provide the details and leave the rest to us."}</p>
+              ? "Rancang majlis anda bersama Senang Planners. Sama ada majlis perkahwinan, sambutan istimewa atau acara korporat, mulakan tempahan anda sekarang."
+              : "Plan your event with Senang Planners. Whether it is a wedding, a special celebration or a corporate event, start your booking now."}</p>
             <div className="sg rv">
               <div>
                 <i>1</i>
-                <strong>{bm ? "Pilih Tarikh" : "Choose Your Date"}</strong>
+                <strong>{bm ? "Semak Tarikh" : "Check the Date"}</strong>
                 <span>{bm
-                  ? "Cari tarikh pilihan anda dan semak kekosongan slot untuk majlis anda."
-                  : "Select your preferred date and check available slots for your occasion."}</span>
+                  ? "Pilih tarikh majlis dan semak ketersediaan pasukan kami."
+                  : "Choose your event date and check our team's availability."}</span>
               </div>
               <div>
                 <i>2</i>
-                <strong>{bm ? "Isi Detail" : "Provide the Details"}</strong>
+                <strong>{bm ? "Lengkapkan Maklumat" : "Complete the Details"}</strong>
                 <span>{bm
-                  ? "Lengkapkan maklumat majlis anda seperti jenis acara, konsep, tema dan keperluan yang diinginkan."
-                  : "Complete your event information, including the event type, concept, theme and preferred requirements."}</span>
+                  ? "Isi butiran majlis dan pilih servis yang diperlukan."
+                  : "Fill in your event details and choose the services you need."}</span>
               </div>
               <div>
                 <i>3</i>
                 <strong>{bm ? "Sahkan Tempahan" : "Confirm Your Booking"}</strong>
                 <span>{bm
-                  ? "Semak butiran tempahan anda dan sahkan tarikh."
-                  : "Review your booking details and confirm the date."}</span>
+                  ? "Dapatkan sebut harga dari pasukan kami dan semak butiran serta buat pengesahan tempahan."
+                  : "Get a quote from our team, review the details and confirm your booking."}</span>
               </div>
             </div>
           </div>
@@ -291,7 +291,7 @@ export function Hero() {
               <WhatsAppButton className="btn wa" variant="outline" message={bm
                 ? "Hi Senang Planner! Saya ingin bertanya tentang servis acara."
                 : "Hi Senang Planner! I have a question about your event services."}>
-                {bm ? "Tanya di WhatsApp" : "Ask on WhatsApp"}
+                {bm ? "Tanya Pakej" : "Ask About Packages"}
               </WhatsAppButton>
               <Link className="hero-secondary" href="/#servis">
                 {bm ? "Terokai Servis Kami" : "Explore Our Services"} <ArrowRight className="i" aria-hidden="true" />

@@ -11,14 +11,14 @@ export function WaysSection() {
   const bm = language === "bm";
   const pageCards = bm
     ? [
-        { className: "h2", label: "01 · Tentang Kami", title: "Visi, Misi & Pasukan", description: "Kenali hala tuju dan peranan kru yang memastikan acara berjalan lancar.", link: "/vibe-check", action: "Kenali Kami" },
-        { className: "h3", label: "02 · Pengalaman Sebenar", title: "Portfolio Acara", description: "Lihat nama acara, jenis acara dan skop tugas yang dijalankan pasukan kami.", link: "/gallery", action: "Lihat Portfolio" },
-        { className: "h1", label: "03 · Pakej Khas", title: "Senang Wedding Package", description: "Pakej khas untuk nikah dan sanding pada hari yang sama.", link: "/packages", action: "Lihat Pakej" },
+        { className: "h2", label: "Tentang Kami", title: "Di Sebalik Senang Planners", description: "Kenali siapa kami, aspirasi kami dan pasukan profesional yang komited dalam merealisasikan setiap majlis anda.", link: "/vibe-check", action: "Kenali Kami" },
+        { className: "h3", label: "Pengalaman Kami", title: "Portfolio Majlis", description: "Terokai pelbagai majlis dan acara yang telah kami jayakan dengan penuh dedikasi dan profesionalisme.", link: "/gallery", action: "Lihat Portfolio" },
+        { className: "h1", label: "Pakej Eksklusif", title: "Senang Wedding Package", description: "Satu pakej, pelbagai perkhidmatan. Nikmati pengurusan majlis perkahwinan yang lengkap dan profesional dalam satu pakej istimewa. Menangi Cabutan Bertuah Pakej Percutian!", link: "/packages", action: "Lihat Pakej" },
       ]
     : [
-        { className: "h2", label: "01 · About Us", title: "Vision, Mission & Crew", description: "Meet our direction and the crew roles that keep every event running smoothly.", link: "/vibe-check", action: "Meet the Team" },
-        { className: "h3", label: "02 · Real Experience", title: "Event Portfolio", description: "Explore event names, event types and the exact scope handled by our team.", link: "/gallery", action: "View Portfolio" },
-        { className: "h1", label: "03 · Dedicated Package", title: "Senang Wedding Package", description: "A dedicated package for akad nikah and reception on the same day.", link: "/packages", action: "View Package" },
+        { className: "h2", label: "About Us", title: "Behind Senang Planners", description: "Get to know who we are, our aspirations and the professional team committed to bringing every event of yours to life.", link: "/vibe-check", action: "Meet the Team" },
+        { className: "h3", label: "Our Experience", title: "Event Portfolio", description: "Explore the many weddings and events we have delivered with dedication and professionalism.", link: "/gallery", action: "View Portfolio" },
+        { className: "h1", label: "Exclusive Package", title: "Senang Wedding Package", description: "One package, many services. Enjoy complete, professional wedding management in one special package. Win a Holiday Package Lucky Draw!", link: "/packages", action: "View Package" },
       ];
   const serviceLabels = bm
     ? ["Perancang Acara", "Koordinasi", "Pengacara", "Audio"]
