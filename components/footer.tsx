@@ -12,7 +12,7 @@ export function Footer() {
   const bm = language === "bm";
 
   return (
-    <footer className="ftr">
+    <footer className="ftr" data-nosnippet>
       <div className="w">
         <h2 style={{ margin: "0 auto 56px", maxWidth: "none" }}>
           {bm ? "Nak senang " : "Let’s make "}<span className="ser mk">{bm ? "hubungi kami" : "it happen."}</span>
